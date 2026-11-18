@@ -1,0 +1,46 @@
+:root{--black:#000;--white:#f4f4f0;--red:#d4141c;--dim:#9a9a95;
+--serif:"Shippori Mincho B1","Noto Serif JP","Hiragino Mincho ProN","Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--black);color:var(--white);font-family:var(--serif)}
+body{min-height:100vh;line-height:1.75;font-size:1.05rem}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.squash{display:block;transform:scaleX(.8);transform-origin:center;font-weight:800;letter-spacing:-.02em;line-height:.95}
+.dim{color:var(--dim)}
+
+/* hard-cut flicker, like a title card hitting the screen */
+@keyframes cut{0%{opacity:0}18%{opacity:1}28%{opacity:0}42%{opacity:1}50%{opacity:.25}64%{opacity:1}100%{opacity:1}}
+.cut{opacity:0;animation:cut .7s steps(1) var(--d,0s) both}
+
+/* landing */
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1.25rem,4vw,3rem);text-align:center}
+.hero-mid{display:grid;align-content:center;gap:1.5rem}
+.name{font-size:clamp(3.5rem,15vw,12rem)}
+.role{font-size:clamp(1.4rem,4vw,2.6rem);font-weight:800;letter-spacing:.35em;margin-right:-.35em}
+.hero-top,.hero-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+.next{color:var(--red);font-weight:800}
+.next:hover{color:var(--white)}
+
+/* projects */
+.top{display:flex;justify-content:space-between;padding:1.5rem clamp(1.25rem,4vw,3rem);font-size:.95rem}
+.page-title{font-size:clamp(3rem,12vw,9rem);text-align:center;padding:6vh 1rem 2vh}
+.lede{max-width:34rem;margin:0 auto;padding:0 1.5rem 8vh;text-align:center;color:var(--dim)}
+.timeline{list-style:none;margin:0 auto;padding:0 1.5rem 0 0;max-width:62rem;border-left:3px solid var(--red);margin-left:max(1.25rem,calc((100vw - 62rem)/2))}
+.card{position:relative;padding:8vh 0 10vh 2rem}
+.card::before{content:"";position:absolute;left:-.8rem;top:calc(8vh + 1.1rem);width:1.2rem;height:1.2rem;background:var(--red)}
+.ep{color:var(--red);font-weight:800}
+.year{font-size:clamp(5rem,20vw,15rem);transform-origin:left center;margin:.2em 0 .1em}
+.card h3{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;line-height:1.2}
+.jp{color:var(--dim);margin:.4rem 0 1.2rem;letter-spacing:.2em}
+.card p.body{max-width:36rem}
+.tags{margin-top:1rem;color:var(--dim);font-size:.95rem}
+.card.now h3,.card.now .year{color:var(--red)}
+footer{padding:12vh 1.5rem 6vh;text-align:center;color:var(--dim)}
+
+/* scroll reveal only if JS is running */
+.js .card{opacity:0}
+.js .card.in{opacity:1;animation:cut .7s steps(1) both}
+
+@media (prefers-reduced-motion:reduce){
+.cut,.js .card.in{animation:none;opacity:1}.js .card{opacity:1}}
