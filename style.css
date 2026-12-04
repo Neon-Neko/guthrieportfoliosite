@@ -16,7 +16,19 @@ a:hover{color:var(--red)}
 /* landing */
 .hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1.25rem,4vw,3rem);text-align:center}
 .hero-mid{display:grid;align-content:center;gap:1.5rem}
-.name{font-size:clamp(3.5rem,15vw,12rem)}
+.name{font-size:clamp(3rem,11vw,10rem)}
+
+/* background slideshow behind the name */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.slideshow{position:absolute;inset:0;z-index:-1;background:var(--black)}
+.slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+/* darken + scanlines so the white type stays readable over bright neon shots */
+.slideshow::after{content:"";position:absolute;inset:0;z-index:1;
+background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px),
+radial-gradient(ellipse at center,rgba(0,0,0,.55) 0%,rgba(0,0,0,.85) 100%)}
+.hero .dim{color:#c8c8c2}
+.name,.role{text-shadow:0 2px 24px rgba(0,0,0,.8)}
 .role{font-size:clamp(1.4rem,4vw,2.6rem);font-weight:800;letter-spacing:.35em;margin-right:-.35em}
 .hero-top,.hero-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.95rem}
 .next{color:var(--red);font-weight:800}
