@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
-<script src="main.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=23">
+<script src="main.js?v=3" defer></script>
 </head>
 <body>
 <header class="top"><a href="index.html">← Return to home</a><a href="contact.html">Contact</a></header>
@@ -22,6 +22,18 @@
       <p class="ep">Episode 01</p>
       <h2 class="year squash">2025</h2>
       <h3>Environmental Storytelling Level</h3>
+      <!-- development progress reel: blockout to final; click opens the case study -->
+      <a class="reel" href="envi.html" aria-label="Development progress of the Environmental Storytelling Level, from blockout to final scene. Open the full process."
+         data-frames='[["images/envi/reel/building-blockout.jpg","Blockout"],["images/envi/reel/building-final.jpg","Prototype"],["images/envi/reel/interior-blockout.jpg","Interior blockout"],["images/envi/reel/interior-final.jpg","Interior prototype"],["images/envi/reel/interior-lighting.jpg","Lighting pass"],["images/envi/reel/comp-1.jpg","Composition pass 1"],["images/envi/reel/comp-3.jpg","Composition pass 3"],["images/envi/reel/comp-5.jpg","Composition pass 5"],["images/envi/reel/comp-final.jpg","Final scene"]]'>
+        <span class="reel-frames">
+          <img class="on" src="images/envi/reel/building-blockout.jpg" alt="" width="960" height="540" loading="lazy">
+        </span>
+        <span class="reel-hud" aria-hidden="true">
+          <span class="reel-tag">DEV PROGRESS</span>
+          <span class="reel-step"><b data-reel-num>01</b> / 09 · <span data-reel-label>Blockout</span></span>
+        </span>
+        <span class="reel-bar" aria-hidden="true"></span>
+      </a>
       <p class="body">A first-person horror level in Unreal Editor for Fortnite that tells its story through light, fog and color alone. Six composition passes, playtesting for navigation and story, and a custom Verse flashlight.</p>
       <p class="tags">UEFN · Verse · Level design · Environmental storytelling</p>
       <a class="more" href="envi.html">View the full process →</a>
