@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
-<script src="project.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=29">
+<script src="project.js?v=3" defer></script>
 </head>
 <body class="project">
 <header class="top"><a href="projects.html">← Projects</a><span class="top-links"><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></span></header>
@@ -32,10 +32,20 @@
     <div><dt>Result</dt><dd>Perfect grade</dd></div>
   </dl>
 
+  <a class="gallery-cta" href="gallery.html">
+    <!-- rotating preview of a few gallery shots behind the panel text -->
+    <span class="cta-bg" aria-hidden="true" data-frames='["images/gallery/thumbs/level-28.jpg","images/gallery/thumbs/level-11.jpg","images/gallery/thumbs/level-20.jpg","images/gallery/thumbs/level-24.jpg","images/gallery/thumbs/level-27.jpg","images/gallery/thumbs/level-31.jpg"]'>
+      <img class="on" src="images/gallery/thumbs/level-28.jpg" alt="" width="640" height="436">
+    </span>
+    <span class="readout">FILES : 31<br>MODE : ARCHIVE</span>
+    <span class="panel-label">FULL GALLERY</span>
+    <span class="panel-detail">Every area of the level, from blockout to final lighting →</span>
+  </a>
+
   <article class="proj-body">
 
     <section class="step">
-      <p class="step-num">01</p>
+      <p class="step-num">1</p>
       <h2>Ideation</h2>
       <div class="split">
         <div>
@@ -54,7 +64,7 @@
     </section>
 
     <section class="step">
-      <p class="step-num">02</p>
+      <p class="step-num">2</p>
       <h2>Prototyping</h2>
       <p>I prototyped with scene composition principles in mind (foreground, midground and background, leading lines, exposure and color theory) to shape what the player feels. Environmental storytelling qualities like enrichment, approachability, complexity, legibility and tension guided every pass.</p>
       <p>Most of the level uses UEFN prefab assets to speed up production. The office was fully custom built from individual props and walls, so I could focus my design time where the story happens.</p>
@@ -70,7 +80,7 @@
     </section>
 
     <section class="step">
-      <p class="step-num">03</p>
+      <p class="step-num">3</p>
       <h2>Scene composition</h2>
       <p>The parking lot outside the office went through six composition passes. Each one tightened what the player sees first, how light leads them forward, and how much stays hidden. Step through them below.</p>
       <div class="passes" data-passes>
@@ -90,7 +100,7 @@
     </section>
 
     <section class="step">
-      <p class="step-num">04</p>
+      <p class="step-num">4</p>
       <h2>Testing and implementation</h2>
       <ul class="results">
         <li><strong>Navigation:</strong> Playtested with several players to check whether the leading lines and lighting guided them. I reworked areas where players got lost, which improved the overall flow.</li>
@@ -100,7 +110,7 @@
     </section>
 
     <section class="step">
-      <p class="step-num">05</p>
+      <p class="step-num">5</p>
       <h2>Design thinking</h2>
       <h3>It's all about emotion</h3>
       <p>Emotion is the foundation of how I design. I start by naming the feeling I want the player to have, then build the elements that create it. Here I used dark lighting, fog and limited visibility to tap into fear of the unknown, because emotion is what builds connection and immersion.</p>
@@ -169,12 +179,26 @@
         </div>
         <figcaption id="magi-cap">The nine environmental storytelling principles, grouped into three systems: Clarity, Discovery and Dread.</figcaption>
       </figure>
-      <h3>Heuristics matter</h3>
-      <p>My UX background shapes my levels. Drawing on Don Norman's <cite>The Design of Everyday Things</cite>, I use visual and audio cues so players understand objects naturally, and discover interactions from what an object looks like it's for. When players figure it out themselves, the experience is more engaging.</p>
+      <h3>Everyday design, applied</h3>
+      <div class="split book-split">
+        <div>
+          <p>My UX background shapes my levels. Drawing on Don Norman's <cite>The Design of Everyday Things</cite>, I use visual and audio cues so players understand objects naturally, and discover interactions from what an object looks like it's for. When players figure it out themselves, the experience is more engaging.</p>
+          <p>The main things I took away from this book and built into this level's design:</p>
+          <ul class="takeaways">
+            <li><strong>Signifiers:</strong> I used cues and signals, including light, to show players where to go and how they're progressing. Scene composition principles also helped signify the path forward.</li>
+            <li><strong>Feedback:</strong> Every action gets a response. UEFN made this easy to set up with Epic's premade devices, the same ones used in Fortnite itself. I made sure each signifier made sense for what the player could actually interact with.</li>
+            <li><strong>Constraints:</strong> The player can only move, crouch and interact with doors. With just three actions, players focus on the environment and piece the story together as they navigate it.</li>
+          </ul>
+        </div>
+        <figure class="book">
+          <img src="images/envi/design-of-everyday-things.webp" alt="Cover of The Design of Everyday Things by Don Norman, revised and expanded edition: a red teapot on a yellow background" width="1334" height="2001" loading="lazy">
+          <figcaption><cite>The Design of Everyday Things</cite>, Don Norman</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="step">
-      <p class="step-num">06</p>
+      <p class="step-num">6</p>
       <h2>Reflection</h2>
       <div class="cols">
         <div>
@@ -189,12 +213,6 @@
     </section>
 
   </article>
-
-  <a class="gallery-cta" href="gallery.html">
-    <span class="readout">FILES : 31<br>MODE : ARCHIVE</span>
-    <span class="panel-label">FULL GALLERY</span>
-    <span class="panel-detail">Every area of the level, from blockout to final lighting →</span>
-  </a>
 
   <nav class="proj-foot" aria-label="Project navigation">
     <a href="projects.html">← All projects</a>
