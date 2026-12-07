@@ -14,8 +14,8 @@ a:hover{color:var(--teal);text-shadow:var(--glow-teal)}
 .squash{display:block;transform:scaleX(.8);transform-origin:center;font-weight:800;letter-spacing:-.02em;line-height:.95}
 .dim{color:var(--dim)}
 
-/* title-card reveal: text wipes in from the left like a card sliding into frame, no flicker */
-@keyframes reveal{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+/* wipe-in reveal; the clip box ends 40px outside the element so glyph overhangs, glows and skewed corners are never cut */
+@keyframes reveal{from{opacity:0;clip-path:inset(-40px 100% -40px -40px)}to{opacity:1;clip-path:inset(-40px -40px -40px -40px)}}
 @keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cut{opacity:0;animation:reveal .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
 
@@ -273,3 +273,69 @@ body.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
 .cut,.js .card.in{animation:none;opacity:1}.js .card{opacity:1}
 .role::before{animation:none;transform:none}}
+
+/* page navigation buttons, styled like the EVA countdown display:
+   skewed black panel, orange segment-style type with a small readout label,
+   and a red status bar underneath that lights up (always lit on "next") */
+.eva-btn{position:relative;display:inline-grid;gap:.1rem;padding:.35rem .85rem .6rem;
+font-family:"Orbitron","Shippori Mincho B1",sans-serif;text-transform:uppercase;line-height:1.1;
+color:var(--orange);text-shadow:var(--glow-orange);background:linear-gradient(180deg,#120700,#000 70%);
+border:2px solid var(--orange);box-shadow:0 0 10px rgba(255,138,61,.35),inset 0 0 12px rgba(255,138,61,.14);
+transform:skewX(-10deg);transition:background .2s ease,box-shadow .2s ease}
+.eva-btn::before{content:attr(data-code);display:block;transform:skewX(10deg);
+font-size:.55rem;font-weight:600;letter-spacing:.16em;opacity:.8}
+.eva-btn>span{display:block;transform:skewX(10deg);font-size:.88rem;font-weight:800;letter-spacing:.1em}
+.eva-btn::after{content:"";position:absolute;left:6px;right:6px;bottom:3px;height:3px;background:rgba(255,59,47,.28);transition:background .2s ease,box-shadow .2s ease}
+.eva-btn.next::after{background:var(--red);box-shadow:0 0 6px rgba(255,59,47,.8)}
+.eva-btn:hover,.eva-btn:focus-visible{color:#ffb27a;text-shadow:var(--glow-orange);background:linear-gradient(180deg,#2a1200,#0a0400 70%);
+box-shadow:0 0 14px rgba(255,138,61,.6),0 0 32px rgba(255,138,61,.25),inset 0 0 14px rgba(255,138,61,.22)}
+.eva-btn:hover::after,.eva-btn:focus-visible::after{background:var(--red);box-shadow:0 0 8px rgba(255,59,47,.9)}
+.eva-btn.next{color:var(--orange)}
+.eva-btn.next:hover{color:#ffb27a}
+/* placement tweaks */
+.top{align-items:center}
+.top-links{gap:.8rem}
+.hero-foot{align-items:flex-end}
+.card .eva-btn{margin-top:1.4rem}
+.proj-foot{align-items:center}
+@media (max-width:480px){.eva-btn{padding:.3rem .65rem .55rem}.eva-btn>span{font-size:.78rem}.top{gap:.8rem;flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){.eva-btn,.eva-btn::after{transition:none}}
+
+/* home: name + role set like an Evangelion title card (flat white condensed serif, left-aligned stack) */
+.hero{grid-template-columns:minmax(0,1fr)}
+.hero-mid{justify-items:center}
+.hero-foot .eva-btn{max-width:62vw}
+.title-card{text-align:left;transform:scaleX(.82);color:#fff}
+.title-card .name{color:#fff;font-weight:800;line-height:.9;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.tc-small,.tc-big{display:block}
+.tc-small{font-size:clamp(2.4rem,10vw,7rem)}
+.tc-big{font-size:clamp(3.3rem,16vw,11.5rem)}
+.title-card .role{font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-weight:700;font-size:clamp(1.2rem,4.4vw,2.7rem);
+letter-spacing:0;margin:.5em 0 0;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.title-card .role::before{content:none}
+/* subtitle line under the label, indented like the episode name on the title card */
+.tc-sub{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(1.5rem,5.6vw,3.4rem);line-height:1.1;
+margin:.25em 0 0 2.2em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+
+/* home top-right: "OBJECT:" tag like the surveillance-feed labels (glowing orange outline, see-through fill, tall condensed type) */
+.hero-top{align-items:flex-start}
+.obj-tag{display:inline-flex;align-items:baseline;gap:.12em;padding:.05em .4em .1em;border:3px solid var(--orange);border-radius:7px;
+background:rgba(255,138,61,.08);font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;font-weight:700;
+font-size:clamp(1.4rem,3.4vw,2.1rem);line-height:1.15;letter-spacing:.01em;color:var(--orange);text-shadow:var(--glow-orange);
+box-shadow:0 0 6px rgba(255,138,61,.8),0 0 16px rgba(255,138,61,.35),inset 0 0 6px rgba(255,138,61,.35);
+transform:scaleX(.78);transform-origin:right center}
+.obj-tag small{font-size:.66em}
+.obj-tag.obj-left{transform-origin:left center}
+/* cancel each letter's built-in left spacing so the K and G ink edges sit on the same line at every size */
+.tc-small{margin-left:-.044em}
+.tc-big{margin-left:-.046em}
+.eva-btn:not([data-code])::before{display:none}
+/* breathing room between a page title and its intro line */
+.page-title+.lede{margin-top:clamp(1rem,3vh,2rem)}
+/* home corner tags: quick 0.5s on/off blink as the page loads, then stay lit */
+@keyframes tag-blink{0%,12%{opacity:0}13%,30%{opacity:1}31%,45%{opacity:0}46%,62%{opacity:1}63%,75%{opacity:.15}76%,100%{opacity:1}}
+.hero-top .obj-tag{animation:tag-blink .5s steps(1,end) .1s both}
+/* the OBJECT tag uses its own pattern and starts later so the two never flicker in step */
+@keyframes tag-blink-b{0%,20%{opacity:0}21%,34%{opacity:.2}35%,52%{opacity:1}53%,70%{opacity:0}71%,100%{opacity:1}}
+.hero-top .obj-tag:not(.obj-left){animation-name:tag-blink-b;animation-delay:.38s}
+@media (prefers-reduced-motion:reduce){.hero-top .obj-tag,.hero-top .obj-tag:not(.obj-left){animation:none}}

@@ -7,23 +7,27 @@
 <meta name="description" content="Portfolio of Keyan Guthrie, UX designer and level designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=29">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
 <main class="hero">
   <div class="slideshow" aria-hidden="true"></div>
-  <div class="hero-top dim cut" style="--d:1.6s">
-    <span>Home</span>
-    <span>Portfolio</span>
+  <div class="hero-top dim">
+    <span class="obj-tag obj-left">HOME PAGE</span>
+    <!-- surveillance-feed style object tag -->
+    <span class="obj-tag"><small>OBJECT:</small> PORTFOLIO</span>
   </div>
   <div class="hero-mid">
-    <h1 class="name squash cut" style="--d:.2s">KEYAN GUTHRIE</h1>
-    <p class="role cut" style="--d:.9s">UX &amp; LEVEL DESIGNER</p>
+    <div class="title-card">
+      <h1 class="name"><span class="tc-small cut" style="--d:.2s">KEYAN</span> <span class="tc-big cut" style="--d:.5s">GUTHRIE</span></h1>
+      <p class="role cut" style="--d:1s">GAME DESIGNER:</p>
+      <p class="tc-sub cut" style="--d:1.3s">UX &amp; Level Design</p>
+    </div>
   </div>
   <nav class="hero-foot cut" style="--d:2s" aria-label="Main">
-    <a href="contact.html">Contact</a>
-    <a class="next" href="projects.html">Next: Projects</a>
+    <a class="eva-btn" href="contact.html"><span>Contact</span></a>
+    <a class="eva-btn next" data-code="Click to see project timeline ▶" href="projects.html"><span>Projects</span></a>
   </nav>
 </main>
 <script src="slideshow.js?v=2"></script>
