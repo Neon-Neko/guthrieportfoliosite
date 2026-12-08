@@ -32,3 +32,32 @@ document.querySelectorAll('[data-passes]').forEach((box) => {
     cap.textContent = b.dataset.cap;
   }));
 });
+
+// Project page: section index beside the SYNC RATE meter.
+// Desktop opens it on hover/focus (CSS); the toggle button opens it on phones and for keyboard users.
+// Highlights the section currently on screen, and closes after a section is picked.
+(() => {
+  const toc = document.querySelector('.toc');
+  if (!toc) return;
+  const btn = toc.querySelector('.toc-toggle');
+  const links = [...toc.querySelectorAll('.toc-list a')];
+  const ticks = [...toc.querySelectorAll('.toc-ticks i')];
+
+  const setOpen = (open) => { toc.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => setOpen(!toc.classList.contains('open')));
+  links.forEach((a) => a.addEventListener('click', () => { setOpen(false); btn.blur(); a.blur(); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toc.classList.contains('open')) { setOpen(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!toc.contains(e.target)) setOpen(false); });
+
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  // a section counts as current once its top passes the upper third of the screen
+  const mark = () => {
+    let current = -1;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < window.innerHeight * 0.35) current = i; });
+    links.forEach((a, j) => (j === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    ticks.forEach((t, j) => t.classList.toggle('on', j === current));
+  };
+  mark();
+  window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
+})();

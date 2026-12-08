@@ -414,3 +414,60 @@ body.scrolled .to-top{opacity:1;visibility:visible;transform:skewX(-10deg)}
 @media (max-width:480px){.hero-foot{gap:.4rem}.hero-foot .eva-btn{max-width:none}.scroll-cue{font-size:.55rem;letter-spacing:.12em}.scroll-cue svg{width:2rem;height:2rem}}
 /* hide the back-to-top button while the gallery lightbox is open */
 body.lb-open .to-top{display:none}
+
+/* every page: Eva-style "SYNC RATE" meter on the left edge showing how far down the page the visitor is */
+.sync{position:fixed;z-index:49;left:clamp(.3rem,1.1vw,1.2rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;
+align-items:center;gap:.55rem;pointer-events:none;font-family:"Orbitron",sans-serif;color:var(--orange);text-shadow:var(--glow-orange)}
+.sync-val,.sync-label{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.sync-val{font-size:.72rem;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;min-height:4.2em;text-align:left}
+.sync-label{font-size:.52rem;font-weight:600;letter-spacing:.24em;opacity:.85}
+.sync-track{position:relative;display:block;width:10px;height:min(36vh,19rem);border:1px solid rgba(255,138,61,.75);background:rgba(255,138,61,.06);
+box-shadow:0 0 6px rgba(255,138,61,.35),inset 0 0 4px rgba(255,138,61,.2)}
+/* tick marks every 10% */
+.sync-track::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,138,61,.55) 1px,transparent 1px) 0 0/100% 10%}
+.sync-fill{position:absolute;left:1px;right:1px;bottom:1px;height:calc((100% - 2px) * var(--p,0));
+background:linear-gradient(to top,var(--orange),#ffc08f);box-shadow:0 0 8px rgba(255,138,61,.85)}
+.sync.full{color:var(--teal);text-shadow:var(--glow-teal)}
+.sync.full .sync-fill{background:linear-gradient(to top,var(--teal),#d4fff0);box-shadow:0 0 10px rgba(142,242,207,.9)}
+.sync.full .sync-track{border-color:var(--teal);box-shadow:0 0 6px rgba(142,242,207,.45),inset 0 0 4px rgba(142,242,207,.25)}
+.sync.full .sync-track::after{background-image:linear-gradient(to top,rgba(142,242,207,.55) 1px,transparent 1px)}
+body.lb-open .sync{display:none}
+@media (max-width:480px){.sync{left:3px;gap:.4rem}.sync-track{width:6px;height:30vh}.sync-val{font-size:.58rem}.sync-label{font-size:.44rem}}
+
+/* project page: section index beside the SYNC RATE meter */
+.step{scroll-margin-top:1.5rem}
+.toc{position:fixed;z-index:49;font-family:"Orbitron",sans-serif;color:var(--orange)}
+.toc-toggle{display:flex;align-items:center;gap:.5rem;cursor:pointer;font:inherit;color:inherit;text-shadow:var(--glow-orange);
+background:linear-gradient(180deg,#120700,#000 70%);border:2px solid var(--orange);box-shadow:0 0 10px rgba(255,138,61,.35),inset 0 0 10px rgba(255,138,61,.12)}
+.toc-code{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.toc-ticks{display:flex;flex-direction:column;gap:.15rem}
+.toc-ticks i{font-style:normal;font-size:.58rem;font-weight:600;line-height:1.5;opacity:.55}
+.toc-ticks i.on{opacity:1;color:var(--teal);text-shadow:var(--glow-teal)}
+.toc-list{position:absolute;list-style:none;padding:.5rem;margin:0;min-width:17rem;background:rgba(0,0,0,.92);border:2px solid var(--orange);
+box-shadow:0 0 14px rgba(255,138,61,.4),inset 0 0 12px rgba(255,138,61,.1);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s,transform .2s ease}
+.toc-list a{display:flex;align-items:baseline;gap:.8rem;padding:.45rem .6rem;font-family:var(--serif);font-size:1rem;font-weight:800;line-height:1.3;color:#fff;text-shadow:none}
+.toc-list b{font-family:"Orbitron",sans-serif;font-size:.85rem;min-width:1ch;color:var(--orange);text-shadow:var(--glow-orange)}
+.toc-list a:hover,.toc-list a:focus-visible{background:rgba(255,138,61,.12);color:#fff}
+.toc-list a[aria-current]{color:var(--teal);text-shadow:var(--glow-teal)}
+.toc-list a[aria-current] b{color:var(--teal);text-shadow:var(--glow-teal)}
+.toc.open .toc-list{opacity:1;visibility:visible;transform:none}
+
+/* wide screens: a slim vertical tab right of the meter that opens sideways on hover or keyboard focus */
+@media (min-width:1100px){
+.toc{left:calc(clamp(.3rem,1.1vw,1.2rem) + 1.6rem);top:50%;transform:translateY(-50%)}
+.toc-toggle{flex-direction:column;padding:.6rem .3rem;gap:.6rem}
+.toc-code{writing-mode:vertical-rl;transform:rotate(180deg)}
+.toc-list{left:calc(100% + .5rem);top:50%;transform:translate(-8px,-50%)}
+.toc.open .toc-list,.toc:focus-within .toc-list{opacity:1;visibility:visible;transform:translate(0,-50%)}}
+@media (min-width:1100px) and (hover:hover){.toc:hover .toc-list{opacity:1;visibility:visible;transform:translate(0,-50%)}}
+
+/* phones and narrow windows: an INDEX button bottom-left that opens the list upward on tap */
+@media (max-width:1099.98px){
+.toc{left:clamp(1rem,4vw,3rem);bottom:calc(clamp(.85rem,3vw,2.6rem) + .4rem)}
+.toc-toggle{padding:.45rem .8rem;transform:skewX(-10deg)}
+.toc-toggle>*{transform:skewX(10deg)}
+.toc-code{font-size:.75rem}
+.toc-code::after{content:" \2630";letter-spacing:0}
+.toc-ticks{display:none}
+.toc-list{left:0;bottom:calc(100% + .6rem);min-width:min(80vw,18rem);transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.toc-list{transition:none}}

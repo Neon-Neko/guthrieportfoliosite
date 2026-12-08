@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=53">
-<script src="project.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=56">
+<script src="project.js?v=4" defer></script>
 </head>
 <body class="project">
 <header class="top"><a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>Projects</span></a><span class="top-links"><a class="eva-btn" href="gallery.html"><span>Gallery</span></a><a class="eva-btn" href="contact.html"><span>Contact</span></a></span></header>
@@ -42,9 +42,22 @@
     <span class="panel-detail">Every area of the level at each stage of development →</span>
   </a>
 
+  <!-- section index: sits beside the SYNC RATE meter; opens on hover (desktop) or tap (phones) -->
+  <nav class="toc" aria-label="Page sections">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-code">Index</span><span class="toc-ticks" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></button>
+    <ol class="toc-list" id="toc-list">
+      <li><a href="#step-1"><b>1</b>Ideation</a></li>
+      <li><a href="#step-2"><b>2</b>Prototyping</a></li>
+      <li><a href="#step-3"><b>3</b>Scene composition</a></li>
+      <li><a href="#step-4"><b>4</b>Testing and implementation</a></li>
+      <li><a href="#step-5"><b>5</b>Design thinking</a></li>
+      <li><a href="#step-6"><b>6</b>Reflection</a></li>
+    </ol>
+  </nav>
+
   <article class="proj-body">
 
-    <section class="step">
+    <section class="step" id="step-1">
       <p class="step-num">1</p>
       <h2>Ideation</h2>
       <div class="split">
@@ -63,7 +76,7 @@
       </div>
     </section>
 
-    <section class="step">
+    <section class="step" id="step-2">
       <p class="step-num">2</p>
       <h2>Prototyping</h2>
       <p>I prototyped with scene composition principles in mind (foreground, midground and background, leading lines, exposure and color theory) to shape what the player feels. Environmental storytelling qualities like enrichment, approachability, complexity, legibility and tension guided every pass.</p>
@@ -79,7 +92,7 @@
       <figure class="wide"><img src="images/envi/interior-lighting.jpg" alt="Office interior after the lighting pass: dark room with cold pools of overhead light and fog" width="1600" height="1088" loading="lazy"><figcaption>Office interior after the lighting pass</figcaption></figure>
     </section>
 
-    <section class="step">
+    <section class="step" id="step-3">
       <p class="step-num">3</p>
       <h2>Scene composition</h2>
       <p>The parking lot outside the office went through six composition passes. Each pass changed what the player notices first and how the light leads them forward. Step through them below.</p>
@@ -99,7 +112,7 @@
       </div>
     </section>
 
-    <section class="step">
+    <section class="step" id="step-4">
       <p class="step-num">4</p>
       <h2>Testing and implementation</h2>
       <ul class="results">
@@ -109,7 +122,7 @@
       </ul>
     </section>
 
-    <section class="step">
+    <section class="step" id="step-5">
       <p class="step-num">5</p>
       <h2>Design thinking</h2>
       <h3>Designing for emotion</h3>
@@ -197,7 +210,7 @@
       </div>
     </section>
 
-    <section class="step">
+    <section class="step" id="step-6">
       <p class="step-num">6</p>
       <h2>Reflection</h2>
       <div class="cols">
@@ -222,6 +235,6 @@
 <footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
 <!-- back to top: appears once the visitor scrolls down -->
 <a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
-<script src="totop.js?v=2"></script>
+<script src="totop.js?v=4"></script>
 </body>
 </html>
