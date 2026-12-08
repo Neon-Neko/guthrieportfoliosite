@@ -8,10 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=53">
 </head>
-<body>
-<main class="hero">
+<body class="home">
+<main>
+<section class="hero" id="top">
   <div class="slideshow" aria-hidden="true"></div>
   <div class="hero-top dim">
     <span class="obj-tag obj-left">HOME PAGE</span>
@@ -25,11 +26,36 @@
       <p class="tc-sub cut" style="--d:1.3s">UX &amp; Level Design</p>
     </div>
   </div>
-  <nav class="hero-foot cut" style="--d:2s" aria-label="Main">
-    <a class="eva-btn" href="contact.html"><span>Contact</span></a>
-    <a class="eva-btn next" data-code="Click to see project timeline ▶" href="projects.html"><span>Projects</span></a>
-  </nav>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <h2 class="about-title" id="about-title">ABOUT ME</h2>
+  <div class="about-text">
+    <p>Design is at the center of how I see the world. I'm the kind of person who looks at a door handle or a napkin holder and admires how its shape tells you how to use it, often without a single word of instruction. I believe good design makes people's lives better, and video games are where that belief meets my favorite hobby. I've loved games since I first played Super Mario World on the Super Nintendo in 2002, when I was three years old.</p>
+    <p>Those two interests led me to study game development. I earned an AAS in Computer Simulation and Game Development (Art option) at Lane Community College in Eugene, Oregon. There I learned to code and built up the artistic side of my skills.</p>
+    <p>After Lane, I was admitted to the BA in Game Design program at DigiPen Institute of Technology in Redmond, WA, where I grew a lot as a designer and as a person. My expected graduation date is August 2027. DigiPen is also where I found my focus. I specialize in user experience design, with level design as a second specialty, because both let me apply my interest in psychology to how players think and move through a game. Volunteering and attending industry events on accessibility opened my eyes to that side of UX, and it's an area I hope to work in as my career grows.</p>
+    <p>I'm a dependable teammate who likes to keep learning, and I look for design problems that push me to get better. If you're looking for a designer who believes good design can make games and people's lives better, I'd love to talk. Feel free to reach out.</p>
+  </div>
+  <a class="eva-btn next about-cta" data-code="Let's talk ▶" href="contact.html"><span>Contact me</span></a>
+  <!-- PHOTO SLIDESHOW: add one <img> per photo inside .about-photos (first one gets class="on").
+       Example: <img class="on" src="images/about/event-1.jpg" alt="Keyan at ..." width="800" height="1000"> -->
+  <figure class="about-photos" aria-label="Photos of Keyan at industry events">
+    <p class="about-standby" aria-hidden="true">PHOTO FEED<br><b>STANDBY</b></p>
+  </figure>
+</section>
 </main>
+<!-- main nav: pinned to the bottom of the screen and kept at page level so it always layers above every section -->
+<nav class="hero-foot cut" style="--d:2s" aria-label="Main">
+  <a class="eva-btn" href="contact.html"><span>Contact</span></a>
+  <!-- scroll cue: tells visitors there is more below; fades out once they scroll -->
+  <a class="scroll-cue" href="#about"><span>About me</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
+  <a class="eva-btn next" data-code="Click to see project timeline ▶" href="projects.html"><span>Projects</span></a>
+</nav>
+<!-- back to top: appears once the visitor scrolls down -->
+<a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
+<footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
 <script src="slideshow.js?v=2"></script>
+<script src="totop.js?v=2"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>

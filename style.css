@@ -341,7 +341,7 @@ transform:scaleX(.78);transform-origin:right center}
 @media (prefers-reduced-motion:reduce){.hero-top .obj-tag,.hero-top .obj-tag:not(.obj-left){animation:none}}
 
 /* military targeting finder over images: field of thin crosses and corner brackets (replaces the old CRT scanlines) */
-.slideshow::before,.proj-hero::before,.reel-frames::before,.cta-bg::before{content:"";position:absolute;inset:0;pointer-events:none;
+.slideshow::before,.proj-hero::before,.reel-frames::before,.cta-bg::before,.about-photos::before{content:"";position:absolute;inset:0;pointer-events:none;
 --fc:rgba(255,255,255,.6);
 background:
 linear-gradient(var(--fc),var(--fc)) left 12px top 12px/28px 2px no-repeat,
@@ -359,3 +359,58 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' hei
 /* the home slideshow sits under big type, so keep its crosses fainter */
 .slideshow::before{opacity:.55}
 .slideshow::before{--fc:transparent}
+
+/* home: scroll cue under the title card */
+.scroll-cue{justify-self:center;display:grid;justify-items:center;gap:.1rem;margin-bottom:1rem;font-family:"Orbitron",sans-serif;
+font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);text-shadow:var(--glow-orange)}
+.scroll-cue svg{width:2.8rem;height:2.8rem;fill:none;stroke:var(--orange);stroke-width:2.4;filter:drop-shadow(0 0 4px rgba(255,138,61,.8));
+animation:cue-bob 1.8s ease-in-out infinite}
+.scroll-cue:hover,.scroll-cue:focus-visible{color:#ffb27a}
+@keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+html{scroll-behavior:smooth}
+
+/* home: About me (text left, photo slideshow right on desktop) */
+.about{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:clamp(2rem,6vw,6rem);
+max-width:82rem;margin:0 auto;padding:clamp(3rem,10vh,7rem) clamp(1.25rem,4vw,3.5rem) clamp(3rem,8vh,5rem);scroll-margin-top:0}
+.about-title{grid-column:1;font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:1;letter-spacing:-.01em;color:#fff;margin:0 0 1.4rem -.04em}
+.about-text{grid-column:1;display:grid;gap:1.3em;font-size:clamp(1.02rem,1.35vw,1.3rem);line-height:1.5;color:#fff}
+.about-photos{grid-column:2;grid-row:1 / span 2;align-self:start;margin:clamp(2.5rem,7vw,7rem) 0 0;position:relative;aspect-ratio:4/5;overflow:hidden;
+border:2px solid var(--teal);box-shadow:var(--glow-teal);background:#050a08}
+.about-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.about-photos img.on{opacity:1}
+.about-photos::before{z-index:1}
+.about-standby{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:"Orbitron",sans-serif;font-size:.8rem;
+font-weight:600;letter-spacing:.2em;line-height:1.8;color:var(--orange);text-shadow:var(--glow-orange)}
+.about-standby b{font-size:1.4rem;font-weight:800;animation:standby 2.4s steps(1,end) infinite}
+@keyframes standby{0%,70%{opacity:1}71%,100%{opacity:.25}}
+.about-photos.has-photos .about-standby{display:none}
+@media (max-width:760px){
+.about{grid-template-columns:1fr}
+.about-photos{grid-column:1;grid-row:auto;margin-top:2.2rem;width:min(100%,24rem);justify-self:center}}
+@media (prefers-reduced-motion:reduce){.scroll-cue svg,.about-standby b{animation:none}html{scroll-behavior:auto}}
+@media (max-width:480px){.hero-top{flex-wrap:nowrap}.obj-tag{font-size:1.05rem;border-width:2px}}
+
+/* home: Contact / About me / Projects pinned to the bottom of the screen so they can be used at any scroll point */
+.hero{grid-template-rows:auto 1fr;padding-bottom:calc(var(--nav-h,6rem) + 1rem)}
+.hero-foot{position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:flex-end;
+padding:2.5rem clamp(1.25rem,4vw,3rem) clamp(1.25rem,4vw,3rem);pointer-events:none;transition:background .3s ease}
+.hero-foot>*{pointer-events:auto}
+body.scrolled .hero-foot{background:linear-gradient(to bottom,transparent,rgba(0,0,0,.85) 45%)}
+.scroll-cue{margin-bottom:0;transition:opacity .3s ease,visibility .3s}
+body.scrolled .scroll-cue{opacity:0;visibility:hidden}
+.about{padding-bottom:calc(var(--nav-h,6rem) + 3rem)}
+.about-cta{grid-column:1;justify-self:start;margin-top:2rem}
+.home main~footer{padding-bottom:calc(var(--nav-h,6rem) + 2rem)}
+
+/* back to top: bottom right, just above the pinned Projects button; only once the visitor has scrolled */
+.to-top{position:fixed;z-index:51;right:clamp(1.25rem,4vw,3rem);bottom:calc(var(--nav-h,clamp(.85rem,3vw,2.6rem)) + .4rem);
+opacity:0;visibility:hidden;transform:skewX(-10deg) translateY(8px);transition:opacity .3s ease,visibility .3s,transform .3s ease,background .2s ease,box-shadow .2s ease}
+body.scrolled .to-top{opacity:1;visibility:visible;transform:skewX(-10deg)}
+@media (prefers-reduced-motion:reduce){.to-top,.scroll-cue,.hero-foot{transition:none}}
+/* three-column nav so the About me cue sits exactly centred between Contact and Projects */
+.hero-foot{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem}
+.hero-foot>.eva-btn:first-child{justify-self:start}
+.hero-foot>.eva-btn.next{justify-self:end}
+@media (max-width:480px){.hero-foot{gap:.4rem}.hero-foot .eva-btn{max-width:none}.scroll-cue{font-size:.55rem;letter-spacing:.12em}.scroll-cue svg{width:2rem;height:2rem}}
+/* hide the back-to-top button while the gallery lightbox is open */
+body.lb-open .to-top{display:none}
