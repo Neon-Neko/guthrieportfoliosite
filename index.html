@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=56">
+<link rel="stylesheet" href="style.css?v=61">
 </head>
 <body class="home">
 <main>
@@ -37,10 +37,23 @@
     <p>I'm a dependable teammate who likes to keep learning, and I look for design problems that push me to get better. If you're looking for a designer who believes good design can make games and people's lives better, I'd love to talk. Feel free to reach out.</p>
   </div>
   <a class="eva-btn next about-cta" data-code="Let's talk ▶" href="contact.html"><span>Contact me</span></a>
-  <!-- PHOTO SLIDESHOW: add one <img> per photo inside .about-photos (first one gets class="on").
-       Example: <img class="on" src="images/about/event-1.jpg" alt="Keyan at ..." width="800" height="1000"> -->
-  <figure class="about-photos" aria-label="Photos of Keyan at industry events">
-    <p class="about-standby" aria-hidden="true">PHOTO FEED<br><b>STANDBY</b></p>
+  <!-- PHOTO SLIDESHOW: one <img> per photo in images/about/, named by number (1.jpg, 2.jpg ...).
+       data-cap is the caption shown under the frame; the number beside it is read from the file name. -->
+  <figure class="about-feed" aria-label="Photos of Keyan at industry events">
+    <div class="about-photos">
+      <img class="on" src="images/about/1.jpg" width="900" height="1600" alt="Keyan attending Seattle Loves Indie Creators Expo 2026" data-cap="Me attending Seattle Loves Indie Creators Expo 2026">
+      <img src="images/about/2.jpg" width="900" height="1600" loading="lazy" alt="Keyan with Celia Hodent at GDC 2026" data-cap="Meeting with Celia Hodent at GDC 2026">
+      <img src="images/about/3.jpg" width="900" height="1600" loading="lazy" alt="Keyan with the lead game designer of Silent Hill f at GDC 2026" data-cap="Meeting the lead game designer of Silent Hill F at GDC 2026">
+      <img src="images/about/4.jpg" width="900" height="1600" loading="lazy" alt="Keyan volunteering for the Ukrainian Games Festival at Seattle Indies Expo 2026" data-cap="Volunteering for the Ukrainian Games Festival at Seattle Indies Expo 2026">
+      <img src="images/about/5.jpg" width="789" height="1401" loading="lazy" alt="Keyan at the release of Chainsaw Man: The Reze Arc" data-cap="Seeing Chainsaw Man: The Reze Arc movie on release">
+      <img src="images/about/6.jpg" width="789" height="1401" loading="lazy" alt="Keyan in a newly finished Bloodborne hunter cosplay, Halloween 2025" data-cap="When I first put together my Bloodborne cosplay Halloween 2025">
+      <img src="images/about/7.jpg" width="900" height="1600" loading="lazy" alt="Keyan in Bloodborne hunter cosplay beside a Raiden cosplayer at the Konami booth, PAX 2026" data-cap="My Bloodborne hunter cosplay at PAX 2026 with a Raiden cosplayer at the Konami Booth">
+      <p class="about-standby" aria-hidden="true">PHOTO FEED<br><b>STANDBY</b></p>
+    </div>
+    <figcaption class="about-cap">
+      <span class="cap-meta"><span class="cap-count">PHOTO <b class="cap-cur">1</b> / <span class="cap-max">7</span></span><span class="cap-bar" aria-hidden="true"><i></i></span></span>
+      <span class="cap-body"><span class="cap-no">1</span><span class="cap-txt">Me attending Seattle Loves Indie Creators Expo 2026</span></span>
+    </figcaption>
   </figure>
 </section>
 </main>
@@ -56,6 +69,6 @@
 <footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
 <script src="slideshow.js?v=2"></script>
 <script src="totop.js?v=4"></script>
-<script src="home.js?v=2"></script>
+<script src="home.js?v=5"></script>
 </body>
 </html>
