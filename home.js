@@ -38,17 +38,33 @@
     caption(imgs[i], fade);
   };
   show(false);
-  if (imgs.length < 2 || !bar || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (imgs.length < 2) return;
 
+  const auto = !!bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // The bar's 10s fill animation is the timer: when it finishes, the next photo comes in and the bar restarts.
-  const restart = () => { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); };
-  bar.addEventListener('animationend', () => {
+  const restart = () => { if (!auto) return; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); };
+  const watched = new Set([i]); // Photo Feed achievement once every photo has been on screen
+  const go = (n) => {
     imgs[i].classList.remove('on');
-    i = (i + 1) % imgs.length;
+    i = (n + imgs.length) % imgs.length;
     imgs[i].classList.add('on');
     show(true);
-    restart();
-  });
+    watched.add(i);
+    if (watched.size === imgs.length && window.KGAch) window.KGAch.unlock('photo-feed');
+    restart(); // a manual change gives the new photo its full 10 seconds
+  };
+
+  // arrow buttons on each side of the frame let visitors flip through the photos themselves
+  const prev = document.querySelector('.about-prev');
+  const next = document.querySelector('.about-next');
+  if (prev && next) {
+    prev.hidden = next.hidden = false;
+    prev.addEventListener('click', () => go(i - 1));
+    next.addEventListener('click', () => go(i + 1));
+  }
+
+  if (!auto) return;
+  bar.addEventListener('animationend', () => go(i + 1));
 
   // Hold the timer while the photos are off screen or the tab is in the background.
   let visible = true;

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=62">
+<link rel="stylesheet" href="style.css?v=70">
 </head>
 <body class="home">
 <main>
@@ -40,6 +40,7 @@
   <!-- PHOTO SLIDESHOW: one <img> per photo in images/about/, named by number (1.jpg, 2.jpg ...).
        data-cap is the caption shown under the frame; the number beside it is read from the file name. -->
   <figure class="about-feed" aria-label="Photos of Keyan at industry events">
+    <div class="about-stage">
     <div class="about-photos">
       <img class="on" src="images/about/1.jpg" width="900" height="1600" alt="Keyan attending Seattle Loves Indie Creators Expo 2026" data-cap="Me attending Seattle Loves Indie Creators Expo 2026">
       <img src="images/about/2.jpg" width="900" height="1600" loading="lazy" alt="Keyan with Celia Hodent at GDC 2026" data-cap="Meeting with Celia Hodent at GDC 2026">
@@ -50,16 +51,66 @@
       <img src="images/about/7.jpg" width="900" height="1600" loading="lazy" alt="Keyan in Bloodborne hunter cosplay beside a Raiden cosplayer at the Konami booth, PAX 2026" data-cap="My Bloodborne hunter cosplay at PAX 2026 with a Raiden cosplayer at the Konami Booth">
       <p class="about-standby" aria-hidden="true">PHOTO FEED<br><b>STANDBY</b></p>
     </div>
+    <!-- arrows to flip through the photos by hand (shown by home.js) -->
+    <button class="about-arrow about-prev" type="button" aria-label="Previous photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="about-arrow about-next" type="button" aria-label="Next photo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
     <figcaption class="about-cap">
       <span class="cap-meta"><span class="cap-count">PHOTO <b class="cap-cur">1</b> / <span class="cap-max">7</span></span><span class="cap-bar" aria-hidden="true"><i></i></span></span>
       <span class="cap-body"><span class="cap-no">1</span><span class="cap-txt">Me attending Seattle Loves Indie Creators Expo 2026</span></span>
     </figcaption>
   </figure>
 </section>
+
+<!-- FUN FACTS: nothing runs until the visitor presses the button. Each press shows a random fact from the list below,
+     with no repeats until all of them have been seen. The bar under the button fills as more facts are seen.
+     Each <li> is one fact: data-img is its picture (images/facts/), data-fit="light"/"dark" shows a logo whole on that panel color,
+     data-tag is the label on the picture,
+     data-credit is the credit shown under the fact and data-src is the picture's source page. -->
+<section class="facts" id="facts" aria-labelledby="facts-title">
+  <h2 class="facts-title" id="facts-title">FUN FACTS</h2>
+  <p class="facts-sub">Want to know a little more about me? Press the button to open my fact file.</p>
+  <div class="fact-card">
+    <figure class="fact-art" aria-hidden="true"><span class="fact-tag">FACT FILE</span><span class="fact-pic"></span><p class="fact-lock">FACT FILE<br><b>LOCKED</b></p></figure>
+    <div class="fact-body">
+      <button class="eva-btn next fact-draw" type="button" data-code="Start ▶"><span>Open fact file</span></button>
+      <div class="fact-seen" role="progressbar" aria-label="Fun facts seen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="fact-seen-label">FILES READ</span><span class="fact-seen-bar"><i></i></span></div>
+      <div class="fact-txt" aria-live="polite"><p class="fact-hint">Press the button above to see a random fact about me.</p></div>
+      <p class="fact-credit"></p>
+    </div>
+  </div>
+  <ol class="fact-data" hidden>
+    <li data-img="images/facts/1.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:K7Logo.png" data-tag="GAMES"><p>Keyan's top 5 games are:</p><ol><li>Killer7</li><li>BioShock</li><li>Xenoblade Chronicles</li><li>God Hand</li><li>Shin Megami Tensei IV</li></ol></li>
+    <li data-img="images/facts/2.jpg" data-credit="Photo: Michael Surran, CC BY-SA 2.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Students_working_on_class_assignment_in_computer_lab.jpg" data-tag="ISCHOOL"><p>In middle school Keyan attended what was then called an iSchool, which built its curriculum around technology. It was there he took his first video game creation class and settled on the path of becoming a game developer.</p></li>
+    <li data-img="images/facts/3.jpg" data-credit="Photo: DXR, CC BY-SA 4.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Rocky_Mountains_around_Mount_Ida,_Rocky_Mountains_National_Park_20110824_1.jpg" data-tag="ORIGINS"><p>Keyan is originally from Colorado, USA, but later moved to the Oregon Coast and the Eugene area to pursue game development as a career. From there he moved to the greater Seattle area to continue his game design education.</p></li>
+    <li data-img="images/facts/4.jpg" data-credit="Photo: Keyan Guthrie" data-tag="CATS"><p>Keyan loves animals, but he really loves cats. He grew up with several cats and finds them to be such entertaining creatures. His current cat is an orange tabby named Colby Jack.</p></li>
+    <li data-img="images/facts/5.jpg" data-credit="Photo: Daniel C. Griliopoulos, CC BY 2.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Goichi_Suda_-_2202138772.jpg" data-tag="SUDA51"><p>Keyan's favorite game designer is SUDA51, and his favorite studio is Grasshopper Manufacture. He enjoys their diverse catalog of strange punk culture games and licensed titles.</p></li>
+    <li data-img="images/facts/6.jpg" data-credit="Photo: Balon Greyjoy, CC0" data-src="https://commons.wikimedia.org/wiki/File:20181110_Fushimi_Inari_Torii_12.jpg" data-tag="JAPAN"><p>Keyan would like to try working in the Japanese games industry someday and help make games in some of his favorite Japanese franchises, such as Resident Evil, Silent Hill, Armored Core, Gundam and Shin Megami Tensei.</p></li>
+    <li data-img="images/facts/7.png" data-fit="light" data-credit="Image: Perhelion and Deu, CC0" data-src="https://commons.wikimedia.org/wiki/File:Balanced_scale_of_Justice_(blue).svg" data-tag="ETHICS"><p>Keyan wants to advocate for ethical design in game development. He is a big supporter of equal pay, of treating people with humanity, and of respecting players and development team members alike.</p></li>
+    <li data-img="images/facts/8.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:SNK_Logo_Dark.svg" data-tag="SNK"><p>In 2025, Keyan met with developers from SNK's international program when they visited DigiPen. A picture of the meeting can be found on SNK's international careers page.</p></li>
+    <li data-img="images/facts/9.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:PAX_West_logo_2017.svg" data-tag="PAX WEST"><p>Keyan has attended every PAX West since 2018 and has had the chance to meet many voice actors from games such as TF2, NieR:Automata, No More Heroes and the Final Fantasy VII remakes.</p></li>
+    <li data-img="images/facts/10.jpg" data-credit="Photo: Official GDC, CC BY 2.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Game_Developers_Conference_2019_entrance,_Moscone_Center_(3).jpg" data-tag="GDC"><p>Keyan has attended GDC twice, in 2025 and 2026. Each time he met amazing people in the industry, such as Celia Hodent, Kaitlyn Jones, Al Yang and many others. He plans to keep attending if his finances allow!</p></li>
+    <li data-img="images/facts/11.jpg" data-credit="Photo: Keyan Guthrie" data-tag="NETWORKING"><p>Keyan loves going to local networking events around Seattle. He has been to several for Seattle Indies and the Seattle User Researchers Group, and most recently a Conspire networking event.</p></li>
+    <li data-img="images/facts/12.jpg" data-credit="Photo: InclusiveGameLab, CC BY-SA 4.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Xbox-Adaptive-Controller_4_CC-BY-SA_01.jpg" data-tag="ACCESSIBILITY"><p>In August 2025, Keyan volunteered at the IGDA Accessibility in Games Special Interest Group event in Redmond, WA. There he learned a lot about designing for people with disabilities and about what big game companies were doing at the time to make games more accessible for all players.</p></li>
+    <li data-img="images/facts/13.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:DigiPen_web_logo.png" data-tag="TEACHING"><p>Keyan has helped run several programs at DigiPen Institute of Technology, guiding and teaching students as a teaching assistant for the college and grade school summer programs.</p></li>
+    <li data-img="images/facts/14.jpg" data-credit="Photo: Kevin Wong, CC BY-SA 4.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:GGJ_LA_2015.JPG" data-tag="GAME JAMS"><p>Keyan has 2 game jams under his belt so far, both in 2026: Global Game Jam and the Game Maker's Toolkit Game Jam. He hopes to do more!</p></li>
+    <li data-img="images/facts/15.jpg" data-credit="Photo: Rhododendrites, CC BY-SA 4.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:House_finch_(33687)2.jpg" data-tag="OUTDOORS"><p>Outside of games, Keyan loves the outdoors. He tries to go on a hike once a week (weather permitting, of course) and has taken up bird feeding and bird watching as a hobby.</p></li>
+    <li data-img="images/facts/16.jpg" data-credit="Photo: Keyan Guthrie" data-tag="GUNDAM"><p>Keyan recently became a big Mobile Suit Gundam fan. He has watched almost the entire Universal Century timeline of the anime and builds Gunpla kits. He wants to keep getting more invested in the franchise as a whole.</p></li>
+    <li data-img="images/facts/17.jpg" data-credit="Photo: Romain Guy, CC0" data-src="https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg" data-tag="CULTURE"><p>Keyan loves Japanese culture and wants to learn more of the language and the culture. He hasn't been able to visit yet for financial reasons, but going there is still a life goal, very likely more than once!</p></li>
+    <li data-img="images/facts/18.png" data-fit="dark" data-credit="Logo: BonjourBenjaminv2, CC0" data-src="https://commons.wikimedia.org/wiki/File:Neon_Genesis_Evangelion_-_Logo.svg" data-tag="ANIME"><p>Keyan loves anime, mainly sci-fi psychological seinen. His top 5 anime are:</p><ol><li>Neon Genesis Evangelion</li><li>Ghost in the Shell: Stand Alone Complex</li><li>Steins;Gate</li><li>Perfect Blue</li><li>Black Lagoon</li></ol></li>
+    <li data-img="images/facts/19.jpg" data-credit="Photo: Jeff Hitchcock, CC BY 2.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Oregon_Film_Museum_(32619440020).jpg" data-tag="ASTORIA"><p>Keyan has worked in the tourism industry in Astoria, Oregon, where the '80s movie The Goonies was filmed. He worked at the Astoria Column for 2 years and spent a summer at the Oregon Film Museum, housed in the old county jail where the opening of The Goonies was filmed.</p></li>
+    <li data-img="images/facts/20.jpg" data-credit="Photo: Keyan Guthrie" data-tag="FUTURE STUDIO"><p>Keyan would like to open a game studio in Astoria someday, adding to the creative work that has come out of the area and supporting its art and entertainment community.</p></li>
+    <li data-img="images/facts/21.jpg" data-credit="Photo: Akairom, CC0 (Sony a6000, the model before the a6100)" data-src="https://commons.wikimedia.org/wiki/File:Sony_a6000_with_Sony_16-50mm_lens.jpg" data-tag="PHOTOGRAPHY"><p>Keyan enjoys photography. He shoots with a Sony Alpha 6100 and several different lenses, and he has practiced drone photography too. Feel free to ask him to see the photos he has taken!</p></li>
+  </ol>
+</section>
 </main>
 <!-- main nav: pinned to the bottom of the screen and kept at page level so it always layers above every section -->
 <nav class="hero-foot cut" style="--d:2s" aria-label="Main">
-  <a class="eva-btn" href="contact.html"><span>Contact</span></a>
+  <!-- left group: Contact, plus the Achievements button that stays hidden until the visitor earns their first achievement -->
+  <span class="nav-left">
+    <a class="eva-btn" href="contact.html"><span>Contact</span></a>
+    <a class="eva-btn ach-btn" data-code="Unlocked ▶" href="achievements.html" hidden><span>Achievements</span></a>
+  </span>
   <!-- scroll cue: tells visitors there is more below; fades out once they scroll -->
   <a class="scroll-cue" href="#about"><span>About me</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
   <a class="eva-btn next" data-code="Click to see project timeline ▶" href="projects.html"><span>Projects</span></a>
@@ -67,8 +118,10 @@
 <!-- back to top: appears once the visitor scrolls down -->
 <a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
 <footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
+<script src="achievements.js?v=1"></script>
 <script src="slideshow.js?v=2"></script>
 <script src="totop.js?v=4"></script>
-<script src="home.js?v=5"></script>
+<script src="home.js?v=7"></script>
+<script src="facts.js?v=7"></script>
 </body>
 </html>

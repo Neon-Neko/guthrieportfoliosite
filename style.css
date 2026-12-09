@@ -412,7 +412,7 @@ padding:2.5rem clamp(1.25rem,4vw,3rem) clamp(1.25rem,4vw,3rem);pointer-events:no
 body.scrolled .hero-foot{background:linear-gradient(to bottom,transparent,rgba(0,0,0,.85) 45%)}
 .scroll-cue{margin-bottom:0;transition:opacity .3s ease,visibility .3s}
 body.scrolled .scroll-cue{opacity:0;visibility:hidden}
-.about{padding-bottom:calc(var(--nav-h,6rem) + 3rem)}
+.facts{padding-bottom:calc(var(--nav-h,6rem) + 3rem)}
 .about-cta{grid-column:1;justify-self:start;margin-top:2rem}
 .home main~footer{padding-bottom:calc(var(--nav-h,6rem) + 2rem)}
 
@@ -423,7 +423,7 @@ body.scrolled .to-top{opacity:1;visibility:visible;transform:skewX(-10deg)}
 @media (prefers-reduced-motion:reduce){.to-top,.scroll-cue,.hero-foot{transition:none}}
 /* three-column nav so the About me cue sits exactly centred between Contact and Projects */
 .hero-foot{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem}
-.hero-foot>.eva-btn:first-child{justify-self:start}
+.hero-foot>.nav-left{justify-self:start}
 .hero-foot>.eva-btn.next{justify-self:end}
 @media (max-width:480px){.hero-foot{gap:.4rem}.hero-foot .eva-btn{max-width:none}.scroll-cue{font-size:.55rem;letter-spacing:.12em}.scroll-cue svg{width:2rem;height:2rem}}
 /* hide the back-to-top button while the gallery lightbox is open */
@@ -495,3 +495,106 @@ text-shadow:0 2px 18px rgba(0,0,0,.8);transform:scaleX(.82);white-space:nowrap;t
 .top-name:hover,.top-name:focus-visible,.top-name:active{color:#d1f6ff;text-shadow:0 0 6px rgba(209,246,255,.7),0 0 18px rgba(209,246,255,.3)}
 @media (max-width:560px){.top.has-name{grid-template-columns:1fr 1fr;row-gap:.8rem}
 .top-name{grid-column:1 / -1;grid-row:1;justify-self:center}}
+
+/* home: FUN FACTS (random fact card under About me; logic in facts.js) */
+.facts{max-width:82rem;margin:0 auto;padding-top:clamp(2rem,6vh,4rem);padding-left:clamp(1.25rem,4vw,3.5rem);padding-right:clamp(1.25rem,4vw,3.5rem)}
+.facts-title{font-size:clamp(2.6rem,6.5vw,5.5rem);font-weight:800;line-height:1;letter-spacing:-.01em;color:#fff;margin:0 0 .8rem -.04em}
+.facts-sub{margin:0 0 1.8rem;font-size:clamp(1rem,1.3vw,1.2rem);color:rgba(255,255,255,.8)}
+.fact-card{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:clamp(1.25rem,3vw,2.5rem);align-items:start;min-height:15rem}
+.fact-art{position:relative;margin:0;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;color:var(--teal);
+border:2px solid var(--teal);box-shadow:var(--glow-teal);background:#050a08;
+background-image:linear-gradient(rgba(142,242,207,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(142,242,207,.07) 1px,transparent 1px);background-size:16px 16px}
+.fact-pic{position:absolute;inset:0;display:grid;place-items:center}
+.fact-pic img{width:100%;height:100%;object-fit:cover;border:0;box-shadow:none}
+.fact-tag{position:absolute;top:.6rem;left:.6rem;z-index:1;font-family:"Orbitron",sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.18em;
+color:var(--orange);text-shadow:var(--glow-orange);border:1px solid var(--orange);padding:.2rem .45rem;background:rgba(0,0,0,.65)}
+.fact-body{border-left:2px solid var(--orange);padding-left:clamp(1rem,2vw,1.6rem)}
+.fact-txt{font-size:clamp(1.05rem,1.45vw,1.3rem);line-height:1.5;color:#fff}
+.fact-txt p{margin:0}
+.fact-txt ol{margin:.6em 0 0;padding-left:1.8em}
+.fact-txt li::marker{font-family:"Orbitron",sans-serif;font-weight:800;color:var(--orange)}
+.fact-card.swap .fact-pic,.fact-card.swap .fact-tag,.fact-card.swap .fact-txt,.fact-card.swap .fact-credit{animation:fact-out .26s steps(3,end) forwards}
+.fact-card.in .fact-pic,.fact-card.in .fact-tag,.fact-card.in .fact-txt,.fact-card.in .fact-credit{animation:fact-in .45s ease-out}
+@keyframes fact-out{to{opacity:0}}
+@keyframes fact-in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media (max-width:700px){.fact-card{grid-template-columns:1fr}.fact-art{width:min(100%,13rem)}}
+@media (prefers-reduced-motion:reduce){.fact-card *{animation:none!important}.fact-seen-bar i{transition:none}}
+/* fun facts: full-width button above the text, "files read" bar, locked state before the first press */
+.fact-draw{display:grid;width:100%;justify-items:start;cursor:pointer;margin:0 0 1rem}
+.fact-seen{display:flex;align-items:center;gap:.8rem;margin:0 0 1.2rem}
+.fact-seen-label{flex:none;font-family:"Orbitron",sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.16em;color:var(--teal);text-shadow:var(--glow-teal)}
+.fact-seen-bar{flex:1;height:7px;border:1px solid var(--teal);position:relative;overflow:hidden;background:rgba(142,242,207,.06)}
+.fact-seen-bar i{position:absolute;inset:0;background:var(--teal);box-shadow:var(--glow-teal);transform-origin:left;transform:scaleX(0);transition:transform .5s ease}
+.fact-hint{color:rgba(255,255,255,.7)}
+.fact-credit{margin:.9rem 0 0;font-size:.75rem;color:rgba(255,255,255,.55)}
+.fact-credit:empty{display:none}
+.fact-lock{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;font-family:"Orbitron",sans-serif;font-size:.75rem;
+font-weight:600;letter-spacing:.2em;line-height:1.8;color:var(--orange);text-shadow:var(--glow-orange)}
+.fact-lock b{font-size:1.3rem;font-weight:800;animation:standby 2.4s steps(1,end) infinite}
+.facts:not(.started) .fact-tag{display:none}
+.facts.started .fact-lock{display:none}
+.fact-pic.fit-light,.fact-pic.fit-dark{padding:18% 10% 10%}
+.fact-pic.fit-light{background:#eef9fc}
+.fact-pic.fit-dark{background:#000}
+.fact-pic.fit-light img,.fact-pic.fit-dark img{object-fit:contain}
+.fact-credit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:2px}
+.fact-credit a:hover,.fact-credit a:focus-visible{color:var(--teal)}
+
+/* fun facts: "Achievement Get!" popup once every fact has been read */
+.achieve{position:fixed;top:1.2rem;left:50%;z-index:60;display:flex;align-items:center;gap:.9rem;max-width:calc(100vw - 2rem);
+padding:.75rem 1.2rem .75rem .9rem;background:linear-gradient(180deg,#120700,#000 75%);border:2px solid var(--orange);
+box-shadow:0 0 14px rgba(255,138,61,.55),0 0 34px rgba(255,138,61,.2),inset 0 0 14px rgba(255,138,61,.15);
+transform:translate(-50%,-140%);opacity:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s ease;pointer-events:none}
+.achieve.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.achieve-icon{flex:none;width:2.4rem;height:2.4rem;padding:.35rem;fill:none;stroke:var(--teal);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+border:2px solid var(--teal);box-shadow:var(--glow-teal);filter:drop-shadow(0 0 4px rgba(142,242,207,.7))}
+.achieve-text{display:grid;gap:.15rem}
+.achieve-text b{font-family:"Orbitron",sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);text-shadow:var(--glow-orange)}
+.achieve-text span{font-size:.95rem;color:#fff}
+@media (prefers-reduced-motion:reduce){.achieve{transition:opacity .2s linear}}
+.achieve-text a{justify-self:start;margin-top:.2rem;font-family:"Orbitron",sans-serif;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);text-shadow:var(--glow-teal);text-decoration:none}
+.achieve-text a:hover,.achieve-text a:focus-visible{color:#fff}
+
+/* home toolbar: Contact and the Achievements button share the left cell; the button is hidden until the first achievement */
+.nav-left{display:flex;align-items:flex-end;gap:.6rem;flex-wrap:wrap}
+.ach-btn[hidden]{display:none}
+.ach-btn{color:var(--teal);border-color:var(--teal);text-shadow:var(--glow-teal);box-shadow:0 0 10px rgba(142,242,207,.35),inset 0 0 12px rgba(142,242,207,.14)}
+.ach-btn.ach-new{animation:ach-reveal .6s ease-out}
+@keyframes ach-reveal{0%{opacity:0;transform:skewX(-10deg) translateY(12px)}35%{opacity:1}55%{opacity:.3}75%{opacity:1}100%{transform:skewX(-10deg) translateY(0)}}
+@media (max-width:480px){.nav-left{flex-direction:column-reverse;align-items:flex-start;gap:.4rem}}
+@media (prefers-reduced-motion:reduce){.ach-btn.ach-new{animation:none}}
+
+/* achievements page: grid of every achievement, locked ones stay hidden until earned */
+.ach-page{max-width:82rem;margin:0 auto;padding:clamp(1rem,4vh,3rem) clamp(1.25rem,4vw,3.5rem) 5rem}
+.ach-sum{display:flex;align-items:center;gap:1rem;margin:1.4rem 0 2.2rem;max-width:36rem}
+.ach-sum-count{flex:none;font-family:"Orbitron",sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.16em;color:var(--teal);text-shadow:var(--glow-teal)}
+.ach-sum-count b{font-size:1.2rem;font-weight:800;color:#fff}
+.ach-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1.2rem}
+.ach-card{position:relative;display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1.1rem 1.1rem 1.2rem;
+border:2px solid var(--teal);box-shadow:var(--glow-teal);background:linear-gradient(180deg,rgba(142,242,207,.08),rgba(0,0,0,.6))}
+.ach-card .achieve-icon{width:2.6rem;height:2.6rem}
+.ach-card h2{margin:0 0 .35rem;font-family:"Orbitron",sans-serif;font-size:.95rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;line-height:1.3}
+.ach-card p{margin:0;font-size:.95rem;line-height:1.45;color:rgba(255,255,255,.85)}
+.ach-card .ach-date{margin-top:.6rem;font-family:"Orbitron",sans-serif;font-size:.6rem;letter-spacing:.14em;color:var(--teal)}
+.ach-card.locked{border-color:rgba(255,138,61,.45);box-shadow:none;background:repeating-linear-gradient(135deg,rgba(255,138,61,.05) 0 10px,transparent 10px 20px),#050302}
+.ach-card.locked .achieve-icon{stroke:rgba(255,138,61,.7);border-color:rgba(255,138,61,.5);box-shadow:none;filter:none}
+.ach-card.locked h2{color:var(--orange);text-shadow:var(--glow-orange);letter-spacing:.2em}
+.ach-card.locked p{color:rgba(255,255,255,.55);font-style:italic}
+.ach-reset{margin-top:2.5rem;background:none;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.6);font:inherit;font-size:.8rem;padding:.4rem .8rem;cursor:pointer}
+.ach-reset:hover,.ach-reset:focus-visible{border-color:var(--orange);color:var(--orange)}
+.ach-page .page-title{font-size:clamp(2.4rem,9vw,7.5rem);padding-left:0;padding-right:0}
+.ach-page .lede{text-align:center}
+.ach-sum{margin-left:auto;margin-right:auto}
+
+/* About me photos: arrow buttons on each side of the frame for flipping through by hand */
+.about-stage{position:relative}
+.about-arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:2.6rem;height:2.6rem;padding:0;cursor:pointer;
+color:var(--orange);background:rgba(0,0,0,.75);border:2px solid var(--orange);
+box-shadow:0 0 10px rgba(255,138,61,.4),inset 0 0 10px rgba(255,138,61,.15);transform:translateY(-50%) skewX(-10deg);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.about-arrow[hidden]{display:none}
+.about-arrow svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,138,61,.8));transform:skewX(10deg)}
+.about-prev{left:-1.3rem}
+.about-next{right:-1.3rem}
+.about-arrow:hover,.about-arrow:focus-visible{color:#ffb27a;background:linear-gradient(180deg,#2a1200,#0a0400 70%);box-shadow:0 0 14px rgba(255,138,61,.7),inset 0 0 14px rgba(255,138,61,.25)}
+.about-arrow:active{transform:translateY(-50%) skewX(-10deg) scale(.92)}
+@media (prefers-reduced-motion:reduce){.about-arrow{transition:none}}

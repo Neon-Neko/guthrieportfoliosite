@@ -25,6 +25,7 @@
     show(n);
     box.showModal();
     document.body.classList.add('lb-open');
+    if (window.KGAch) window.KGAch.unlock('gallery');
   }));
 
   box.querySelector('[data-lb-prev]').addEventListener('click', () => show(i - 1));

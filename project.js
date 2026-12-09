@@ -25,11 +25,15 @@ document.querySelectorAll('[data-passes]').forEach((box) => {
   const btns = box.querySelectorAll('button[data-src]');
   // warm the cache so switching passes is instant
   btns.forEach((b) => { const im = new Image(); im.src = b.dataset.src; });
+  // Iteration Station achievement once every pass has been viewed (the first pass shows from the start)
+  const viewed = new Set([...btns].filter((b) => b.getAttribute('aria-pressed') === 'true'));
   btns.forEach((b) => b.addEventListener('click', () => {
     btns.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
     img.src = b.dataset.src;
     img.alt = 'Scene composition, ' + b.textContent.toLowerCase();
     cap.textContent = b.dataset.cap;
+    viewed.add(b);
+    if (viewed.size === btns.length && window.KGAch) window.KGAch.unlock('passes');
   }));
 });
 
@@ -45,7 +49,7 @@ document.querySelectorAll('[data-passes]').forEach((box) => {
 
   const setOpen = (open) => { toc.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
   btn.addEventListener('click', () => setOpen(!toc.classList.contains('open')));
-  links.forEach((a) => a.addEventListener('click', () => { setOpen(false); btn.blur(); a.blur(); }));
+  links.forEach((a) => a.addEventListener('click', () => { setOpen(false); btn.blur(); a.blur(); if (window.KGAch) window.KGAch.unlock('index'); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toc.classList.contains('open')) { setOpen(false); btn.focus(); } });
   document.addEventListener('click', (e) => { if (!toc.contains(e.target)) setOpen(false); });
 

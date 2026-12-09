@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievements | Keyan Guthrie</title>
+<meta name="description" content="Achievements earned by exploring Keyan Guthrie's portfolio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=70">
+</head>
+<body>
+<header class="top has-name"><a class="eva-btn" data-code="◀ BACK" href="index.html"><span>Return to home</span></a><a class="top-name" href="index.html" title="Back to the home page">KEYAN GUTHRIE</a><a class="eva-btn" href="projects.html"><span>Projects</span></a></header>
+<main class="ach-page">
+  <h1 class="page-title squash cut">ACHIEVEMENTS</h1>
+  <p class="lede cut" style="--d:.4s">Exploring the portfolio unlocks achievements. Locked ones show a hint about how to earn them.</p>
+  <div class="ach-sum fact-seen" role="progressbar" aria-label="Achievements unlocked" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="ach-sum-count">UNLOCKED <b class="ach-got">0</b> / <span class="ach-total">0</span></span>
+    <span class="fact-seen-bar"><i></i></span>
+  </div>
+  <!-- filled in by the script below from the list in achievements.js -->
+  <ul class="ach-grid"></ul>
+  <button class="ach-reset" type="button">Reset my progress</button>
+</main>
+<footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
+<a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
+<script src="achievements.js?v=1"></script>
+<script src="totop.js?v=4"></script>
+<script>
+(() => {
+  const A = window.KGAch;
+  const grid = document.querySelector('.ach-grid');
+  const icon = (locked) => locked
+    ? '<svg class="achieve-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>'
+    : '<svg class="achieve-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3M12 12v4M8 20h8M9.5 16h5l.5 4h-6z"/></svg>';
+  const fmt = (iso) => new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+
+  const draw = () => {
+    grid.innerHTML = '';
+    A.LIST.forEach((a) => {
+      const done = A.has(a.id);
+      const li = document.createElement('li');
+      li.className = 'ach-card' + (done ? '' : ' locked');
+      li.innerHTML = icon(!done) + '<div><h2></h2><p></p></div>';
+      li.querySelector('h2').textContent = done ? a.title : 'Locked';
+      li.querySelector('p').textContent = done ? a.msg : a.hint;
+      if (done) {
+        const d = document.createElement('p');
+        d.className = 'ach-date';
+        d.textContent = 'UNLOCKED ' + fmt(A.when(a.id)).toUpperCase();
+        li.querySelector('div').appendChild(d);
+      }
+      grid.appendChild(li);
+    });
+    const n = A.count();
+    document.querySelector('.ach-got').textContent = n;
+    document.querySelector('.ach-total').textContent = A.total;
+    document.querySelector('.ach-sum').setAttribute('aria-valuenow', Math.round((n / A.total) * 100));
+    document.querySelector('.ach-sum .fact-seen-bar i').style.transform = 'scaleX(' + n / A.total + ')';
+  };
+  draw();
+  document.addEventListener('kg-achievement', draw); // earning one on this page (Back to Top, email) updates the grid
+
+  document.querySelector('.ach-reset').addEventListener('click', () => {
+    if (confirm('Reset all of your achievements? This cannot be undone.')) { A.reset(); draw(); }
+  });
+})();
+</script>
+</body>
+</html>
