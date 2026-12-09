@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  PROJECT PAGE TEMPLATE
+  To start a new project page: copy this file to the site's main folder (next to envi.html),
+  rename it (for example puzzle-level.html), then replace every [BRACKETED] placeholder.
+  This folder starts with an underscore, so GitHub Pages does not publish it.
+
+  Every project page keeps the same top bar (<header class="top has-name">):
+  Projects button on the left, KEYAN GUTHRIE in the middle linking home, Contact on the right.
+  Its look lives in style.css under ".top.has-name" and ".top-name", so a style change there updates every project page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[PROJECT TITLE] | Keyan Guthrie</title>
+<meta name="description" content="[ONE SENTENCE ABOUT THE PROJECT]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=62">
+<script src="project.js?v=4" defer></script>
+</head>
+<body class="project">
+<header class="top has-name"><a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>Projects</span></a><a class="top-name" href="index.html" title="Back to the home page">KEYAN GUTHRIE</a><a class="eva-btn" href="contact.html"><span>Contact</span></a></header>
+
+<main>
+  <section class="proj-hero">
+    <img src="images/[FOLDER]/[HERO IMAGE].jpg" alt="[DESCRIBE THE HERO IMAGE]" width="1600" height="876">
+    <div class="proj-hero-text">
+      <p class="ep cut" style="--d:.1s">[YEAR] · [CLASS OR CONTEXT]</p>
+      <h1 class="page-title squash cut" style="--d:.3s">[PROJECT TITLE]</h1>
+      <p class="lede cut" style="--d:.6s">[ONE OR TWO SENTENCES ABOUT THE PROJECT]</p>
+    </div>
+  </section>
+
+  <dl class="specs">
+    <div><dt>Year</dt><dd>[YEAR]</dd></div>
+    <div><dt>Role</dt><dd>[ROLE]</dd></div>
+    <div><dt>Tools</dt><dd>[TOOLS]</dd></div>
+    <div><dt>Genre</dt><dd>[GENRE]</dd></div>
+  </dl>
+
+  <!-- section index beside the SYNC RATE meter: keep one <i> tick and one <li> per numbered section -->
+  <nav class="toc" aria-label="Page sections">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-code">Index</span><span class="toc-ticks" aria-hidden="true"><i>1</i><i>2</i></span></button>
+    <ol class="toc-list" id="toc-list">
+      <li><a href="#step-1"><b>1</b>[SECTION 1 TITLE]</a></li>
+      <li><a href="#step-2"><b>2</b>[SECTION 2 TITLE]</a></li>
+    </ol>
+  </nav>
+
+  <article class="proj-body">
+
+    <section class="step" id="step-1">
+      <p class="step-num">1</p>
+      <h2>[SECTION 1 TITLE]</h2>
+      <p>[SECTION TEXT]</p>
+    </section>
+
+    <section class="step" id="step-2">
+      <p class="step-num">2</p>
+      <h2>[SECTION 2 TITLE]</h2>
+      <p>[SECTION TEXT]</p>
+    </section>
+
+  </article>
+
+  <nav class="proj-foot" aria-label="Project navigation">
+    <a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>All projects</span></a>
+    <a class="eva-btn next" data-code="NEXT ▶" href="contact.html"><span>Contact</span></a>
+  </nav>
+</main>
+<footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
+<!-- back to top: appears once the visitor scrolls down -->
+<a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
+<script src="totop.js?v=4"></script>
+</body>
+</html>
