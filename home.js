@@ -81,3 +81,18 @@
     new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px')).observe(nav);
   }
 })();
+
+// Home menu: close it on Escape, on a click outside, and after a link is picked.
+(() => {
+  const menu = document.querySelector('.menu');
+  if (!menu) return;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    menu.open = false;
+    // on phones these links stand in for the section index, so they earn the same achievement
+    if (a.closest('.menu-sections') && window.KGAch) window.KGAch.unlock('index');
+  }));
+})();
