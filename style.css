@@ -352,12 +352,11 @@ linear-gradient(var(--fc),var(--fc)) left 12px bottom 12px/28px 2px no-repeat,
 linear-gradient(var(--fc),var(--fc)) left 12px bottom 12px/2px 28px no-repeat,
 linear-gradient(var(--fc),var(--fc)) right 12px bottom 12px/28px 2px no-repeat,
 linear-gradient(var(--fc),var(--fc)) right 12px bottom 12px/2px 28px no-repeat,
-url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M43 43l10 10M53 43l-10 10' stroke='white' stroke-opacity='.42' stroke-width='1.5'/%3E%3C/svg%3E") center/96px 96px repeat}
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M43 43l10 10M53 43l-10 10' stroke='white' stroke-opacity='.1' stroke-width='1.5'/%3E%3C/svg%3E") center/96px 96px repeat}
 .slideshow::before{z-index:2}
 .proj-hero::before{z-index:-1}
 .reel-frames::before,.cta-bg::before{z-index:1}
-/* the home slideshow sits under big type, so keep its crosses fainter */
-.slideshow::before{opacity:.55}
+/* the home slideshow sits under big type, so it shows the crosses without the corner brackets */
 .slideshow::before{--fc:transparent}
 
 /* home: scroll cue under the title card */
@@ -412,7 +411,7 @@ padding:2.5rem clamp(1.25rem,4vw,3rem) clamp(1.25rem,4vw,3rem);pointer-events:no
 body.scrolled .hero-foot{background:linear-gradient(to bottom,transparent,rgba(0,0,0,.85) 45%)}
 .scroll-cue{margin-bottom:0;transition:opacity .3s ease,visibility .3s}
 body.scrolled .scroll-cue{opacity:0;visibility:hidden}
-.facts{padding-bottom:calc(var(--nav-h,6rem) + 3rem)}
+.ai-use{padding-bottom:calc(var(--nav-h,6rem) + 3rem)}
 .about-cta{grid-column:1;justify-self:start;margin-top:2rem}
 .home main~footer{padding-bottom:calc(var(--nav-h,6rem) + 2rem)}
 
@@ -537,6 +536,8 @@ font-weight:600;letter-spacing:.2em;line-height:1.8;color:var(--orange);text-sha
 .fact-pic.fit-light{background:#eef9fc}
 .fact-pic.fit-dark{background:#000}
 .fact-pic.fit-light img,.fact-pic.fit-dark img{object-fit:contain}
+/* tall photos get a tall frame so nobody is cropped out */
+.fact-art:has(.fit-tall){aspect-ratio:9/16}
 .fact-credit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:2px}
 .fact-credit a:hover,.fact-credit a:focus-visible{color:var(--teal)}
 
@@ -598,3 +599,22 @@ box-shadow:0 0 10px rgba(255,138,61,.4),inset 0 0 10px rgba(255,138,61,.15);tran
 .about-arrow:hover,.about-arrow:focus-visible{color:#ffb27a;background:linear-gradient(180deg,#2a1200,#0a0400 70%);box-shadow:0 0 14px rgba(255,138,61,.7),inset 0 0 14px rgba(255,138,61,.25)}
 .about-arrow:active{transform:translateY(-50%) skewX(-10deg) scale(.92)}
 @media (prefers-reduced-motion:reduce){.about-arrow{transition:none}}
+
+/* home: AI USAGE STATEMENT (last section; presentation downloads per project) */
+.ai-use{max-width:82rem;margin:0 auto;padding-top:clamp(4rem,12vh,7rem);padding-left:clamp(1.25rem,4vw,3.5rem);padding-right:clamp(1.25rem,4vw,3.5rem)}
+.ai-text{display:grid;gap:1.1em;max-width:52rem;margin-top:1.4rem;font-size:clamp(1.02rem,1.35vw,1.3rem);line-height:1.5;color:#fff}
+.ai-text p{margin:0}
+.ai-proj{margin-top:2.2rem;padding:clamp(1.1rem,2.5vw,1.8rem);border:1px solid rgba(255,138,61,.5);background:rgba(255,138,61,.05)}
+.ai-proj h3{margin:0;font-size:clamp(1.25rem,3vw,1.6rem);font-weight:800;color:var(--orange)}
+.ai-page{display:inline-block;margin-top:.4rem;color:var(--teal);text-underline-offset:3px}
+.ai-files{list-style:none;margin:1.2rem 0 0;padding:0}
+.ai-files li{display:flex;align-items:center;gap:1rem 2rem;padding:1.1rem 0;border-top:1px solid rgba(255,138,61,.3)}
+.ai-files li:last-child{padding-bottom:0}
+.ai-files p{margin:0;max-width:38rem;line-height:1.45;color:#fff}
+.ai-files strong{display:block;color:#fff;font-size:1.1em}
+.ai-files .eva-btn{flex:none;order:-1}
+@media (max-width:600px){.ai-files li{flex-direction:column;align-items:flex-start}.ai-files .eva-btn{order:0}}
+
+/* home: arrow between sections, scrolls with the page (the About me cue is in the pinned nav) */
+.section-cue{width:max-content;margin:clamp(1.5rem,5vh,3rem) auto 0;text-align:center;text-decoration:none}
+body.scrolled .section-cue{opacity:1;visibility:visible}

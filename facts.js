@@ -41,14 +41,14 @@
     if (seen.size === facts.length) setTimeout(() => ach('all-facts'), 900);
     tag.textContent = f.dataset.tag || 'FACT';
     txt.innerHTML = f.innerHTML;
-    // credit line under the fact: Commons pictures link to their source page, Keyan's own photos are plain text
+    // credit line under the fact: sourced pictures link to their page (Commons ones say so), Keyan's own photos are plain text
     credit.textContent = '';
     if (f.dataset.credit && f.dataset.src) {
       const a = document.createElement('a');
       a.href = f.dataset.src;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.textContent = f.dataset.credit + ', via Wikimedia Commons';
+      a.textContent = f.dataset.credit + (f.dataset.src.includes('commons.wikimedia.org') ? ', via Wikimedia Commons' : '');
       credit.appendChild(a);
     } else if (f.dataset.credit) {
       credit.textContent = f.dataset.credit;

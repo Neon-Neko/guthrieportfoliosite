@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=70">
+<link rel="stylesheet" href="style.css?v=71">
 </head>
 <body class="home">
 <main>
@@ -62,6 +62,9 @@
   </figure>
 </section>
 
+<!-- section arrow: same as the About me cue, leads to the next section -->
+<a class="scroll-cue section-cue" href="#facts"><span>Fun facts</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
+
 <!-- FUN FACTS: nothing runs until the visitor presses the button. Each press shows a random fact from the list below,
      with no repeats until all of them have been seen. The bar under the button fills as more facts are seen.
      Each <li> is one fact: data-img is its picture (images/facts/), data-fit="light"/"dark" shows a logo whole on that panel color,
@@ -91,9 +94,9 @@
     <li data-img="images/facts/9.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:PAX_West_logo_2017.svg" data-tag="PAX WEST"><p>Keyan has attended every PAX West since 2018 and has had the chance to meet many voice actors from games such as TF2, NieR:Automata, No More Heroes and the Final Fantasy VII remakes.</p></li>
     <li data-img="images/facts/10.jpg" data-credit="Photo: Official GDC, CC BY 2.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Game_Developers_Conference_2019_entrance,_Moscone_Center_(3).jpg" data-tag="GDC"><p>Keyan has attended GDC twice, in 2025 and 2026. Each time he met amazing people in the industry, such as Celia Hodent, Kaitlyn Jones, Al Yang and many others. He plans to keep attending if his finances allow!</p></li>
     <li data-img="images/facts/11.jpg" data-credit="Photo: Keyan Guthrie" data-tag="NETWORKING"><p>Keyan loves going to local networking events around Seattle. He has been to several for Seattle Indies and the Seattle User Researchers Group, and most recently a Conspire networking event.</p></li>
-    <li data-img="images/facts/12.jpg" data-credit="Photo: InclusiveGameLab, CC BY-SA 4.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Xbox-Adaptive-Controller_4_CC-BY-SA_01.jpg" data-tag="ACCESSIBILITY"><p>In August 2025, Keyan volunteered at the IGDA Accessibility in Games Special Interest Group event in Redmond, WA. There he learned a lot about designing for people with disabilities and about what big game companies were doing at the time to make games more accessible for all players.</p></li>
+    <li data-img="images/facts/12.png" data-fit="light" data-credit="Logo: © IGDA" data-src="https://igda.org/" data-tag="ACCESSIBILITY"><p>In August 2025, Keyan volunteered at the IGDA Accessibility in Games Special Interest Group event in Redmond, WA. There he learned a lot about designing for people with disabilities and about what big game companies were doing at the time to make games more accessible for all players.</p></li>
     <li data-img="images/facts/13.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:DigiPen_web_logo.png" data-tag="TEACHING"><p>Keyan has helped run several programs at DigiPen Institute of Technology, guiding and teaching students as a teaching assistant for the college and grade school summer programs.</p></li>
-    <li data-img="images/facts/14.jpg" data-credit="Photo: Kevin Wong, CC BY-SA 4.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:GGJ_LA_2015.JPG" data-tag="GAME JAMS"><p>Keyan has 2 game jams under his belt so far, both in 2026: Global Game Jam and the Game Maker's Toolkit Game Jam. He hopes to do more!</p></li>
+    <li data-img="images/facts/game-jam.jpg" data-fit="tall" data-tag="GAME JAMS"><p>Keyan has 2 game jams under his belt so far, both in 2026: Global Game Jam and the Game Maker's Toolkit Game Jam. He hopes to do more! Pictured is his Global Game Jam team, which included 6 other super passionate fellow DigiPen students.</p></li>
     <li data-img="images/facts/15.jpg" data-credit="Photo: Rhododendrites, CC BY-SA 4.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:House_finch_(33687)2.jpg" data-tag="OUTDOORS"><p>Outside of games, Keyan loves the outdoors. He tries to go on a hike once a week (weather permitting, of course) and has taken up bird feeding and bird watching as a hobby.</p></li>
     <li data-img="images/facts/16.jpg" data-credit="Photo: Keyan Guthrie" data-tag="GUNDAM"><p>Keyan recently became a big Mobile Suit Gundam fan. He has watched almost the entire Universal Century timeline of the anime and builds Gunpla kits. He wants to keep getting more invested in the franchise as a whole.</p></li>
     <li data-img="images/facts/17.jpg" data-credit="Photo: Romain Guy, CC0" data-src="https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg" data-tag="CULTURE"><p>Keyan loves Japanese culture and wants to learn more of the language and the culture. He hasn't been able to visit yet for financial reasons, but going there is still a life goal, very likely more than once!</p></li>
@@ -102,6 +105,35 @@
     <li data-img="images/facts/20.jpg" data-credit="Photo: Keyan Guthrie" data-tag="FUTURE STUDIO"><p>Keyan would like to open a game studio in Astoria someday, adding to the creative work that has come out of the area and supporting its art and entertainment community.</p></li>
     <li data-img="images/facts/21.jpg" data-credit="Photo: Akairom, CC0 (Sony a6000, the model before the a6100)" data-src="https://commons.wikimedia.org/wiki/File:Sony_a6000_with_Sony_16-50mm_lens.jpg" data-tag="PHOTOGRAPHY"><p>Keyan enjoys photography. He shoots with a Sony Alpha 6100 and several different lenses, and he has practiced drone photography too. Feel free to ask him to see the photos he has taken!</p></li>
   </ol>
+</section>
+
+<!-- section arrow: same as the About me cue, leads to the next section -->
+<a class="scroll-cue section-cue" href="#ai"><span>AI usage statement</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
+
+<!-- AI USAGE STATEMENT: to add a project, put its presentation in presentations/ and copy one <article class="ai-proj"> block below. -->
+<section class="ai-use" id="ai" aria-labelledby="ai-title">
+  <h2 class="facts-title" id="ai-title">AI USAGE STATEMENT</h2>
+  <div class="ai-text">
+    <p>I see AI as a tool, and I'm willing to work with or without it. I'm confident in my skills as a designer either way. Whether or not a company wants to use AI, I will always respect that decision and adapt. I used AI for this site because I wanted a super custom website and had very specific ideas about how it should work, and along with time and financial constraints, it was the best option for me. It was also an educational experience that helped me understand more about AI and how Claude functions. In the future, I would love to explore and learn about HTML, CSS, and JavaScript and learn to make a super custom website like this without AI, so I can build richer technical knowledge.</p>
+    <p>I built this website with Claude Code, an AI coding tool from Anthropic. I described what I wanted, and Claude wrote the HTML, CSS and JavaScript. I previewed the changes in my browser and asked for revisions until the site looked and worked the way I had in mind.</p>
+    <p>Claude also helped edit the writing, including my bio and the project pages, and it found some of the pictures in Fun Facts.</p>
+    <p>Each project page starts as a presentation I made about my design process. I give the file to Claude, which reads the slides, pulls out the text and images, and arranges them into a page. It rewords some of the text and adds captions and image descriptions. Then I review the page and ask for changes.</p>
+    <p>You can download the original presentations here and compare them with the finished pages.</p>
+  </div>
+  <article class="ai-proj">
+    <h3>Environmental Storytelling Level</h3>
+    <a class="ai-page" href="envi.html">See the finished page</a>
+    <ul class="ai-files">
+      <li>
+        <p><strong>First presentation</strong>Claude built the original page from this one.</p>
+        <a class="eva-btn" data-code="PPTX · 23 MB" href="presentations/environmental-storytelling-1.pptx" download aria-label="Download the first Environmental Storytelling presentation, PowerPoint, 23 MB"><span>Download</span></a>
+      </li>
+      <li>
+        <p><strong>Second presentation</strong>I used this one to add the lobby playtest example and update the Don Norman section.</p>
+        <a class="eva-btn" data-code="PPTX · 68 MB" href="presentations/environmental-storytelling-2.pptx" download aria-label="Download the second Environmental Storytelling presentation, PowerPoint, 68 MB"><span>Download</span></a>
+      </li>
+    </ul>
+  </article>
 </section>
 </main>
 <!-- main nav: pinned to the bottom of the screen and kept at page level so it always layers above every section -->
@@ -122,6 +154,6 @@
 <script src="slideshow.js?v=2"></script>
 <script src="totop.js?v=4"></script>
 <script src="home.js?v=7"></script>
-<script src="facts.js?v=7"></script>
+<script src="facts.js?v=8"></script>
 </body>
 </html>
