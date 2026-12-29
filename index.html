@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=73">
+<link rel="stylesheet" href="style.css?v=74">
 </head>
 <body class="home">
 <main>
@@ -148,11 +148,10 @@
 </main>
 <!-- main nav: pinned to the bottom of the screen and kept at page level so it always layers above every section -->
 <nav class="hero-foot cut" style="--d:2s" aria-label="Main">
-  <!-- menu: every page link lives in here. <details> opens without JavaScript; home.js closes it on Escape, outside clicks and link clicks -->
+  <!-- menu: page links other than Projects, which has its own button on the right. <details> opens without JavaScript; home.js closes it on Escape, outside clicks and link clicks -->
   <details class="menu">
     <summary class="eva-btn next"><span>Menu</span></summary>
     <ul class="menu-list">
-      <li><a href="projects.html">Projects<small>See the project timeline</small></a></li>
       <li><a href="contact.html">Contact<small>Email and LinkedIn</small></a></li>
       <!-- stays hidden until the visitor earns their first achievement -->
       <li><a class="ach-btn" href="achievements.html" hidden>Achievements<small>See what you unlocked</small></a></li>
@@ -169,6 +168,7 @@
   </details>
   <!-- scroll cue: tells visitors there is more below; fades out once they scroll -->
   <a class="scroll-cue" href="#about"><span>About me</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
+  <a class="eva-btn next" data-code="Click to see project timeline ▶" href="projects.html"><span>Projects</span></a>
 </nav>
 <!-- section index beside the SYNC RATE meter, same as the project pages (logic in project.js): keep one <i> tick and one <li> per section -->
 <nav class="toc" aria-label="Page sections">

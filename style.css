@@ -402,7 +402,7 @@ font-weight:600;letter-spacing:.2em;line-height:1.8;color:var(--orange);text-sha
 @media (prefers-reduced-motion:reduce){.scroll-cue svg,.about-standby b{animation:none}html{scroll-behavior:auto}}
 @media (max-width:480px){.hero-top{flex-wrap:nowrap}.obj-tag{font-size:1.05rem;border-width:2px}}
 
-/* home: Menu button and About me cue pinned to the bottom of the screen so they can be used at any scroll point */
+/* home: Menu button, About me cue and Projects button pinned to the bottom of the screen so they can be used at any scroll point */
 .hero{grid-template-rows:auto 1fr;padding-bottom:calc(var(--nav-h,6rem) + 1rem)}
 .hero-foot{position:fixed;left:0;right:0;bottom:0;z-index:50;align-items:flex-end;
 padding:2.5rem clamp(1.25rem,4vw,3rem) clamp(1.25rem,4vw,3rem);pointer-events:none;transition:background .3s ease}
@@ -659,7 +659,9 @@ background:rgba(0,0,0,.94);border:2px solid var(--orange);box-shadow:0 0 14px rg
 @keyframes menu-in{from{opacity:0;transform:translateY(8px)}}
 @media (min-width:1100px){.menu-sections{display:none}}
 @media (prefers-reduced-motion:reduce){.menu .menu-list{animation:none}}
-/* back to top shares the bottom row with the menu on the home page */
-.home .to-top{bottom:clamp(1.25rem,4vw,3rem)}
+/* Projects keeps its own button on the right of the bottom row */
+.hero-foot>.eva-btn.next{justify-self:end}
 /* the intro animation leaves a clip on the nav that would cut off the open menu, so here it only fades in */
 .hero-foot.cut{clip-path:none!important}
+/* phones: the open menu reaches under the back-to-top button, so that button steps aside until the menu closes */
+@media (max-width:600px){body.home.scrolled:has(.menu[open]) .to-top{opacity:0;visibility:hidden}}
