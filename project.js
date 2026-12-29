@@ -37,7 +37,7 @@ document.querySelectorAll('[data-passes]').forEach((box) => {
   }));
 });
 
-// Project page: section index beside the SYNC RATE meter.
+// Project pages and home page: section index beside the SYNC RATE meter.
 // Desktop opens it on hover/focus (CSS); the toggle button opens it on phones and for keyboard users.
 // Highlights the section currently on screen, and closes after a section is picked.
 (() => {

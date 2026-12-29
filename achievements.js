@@ -4,7 +4,7 @@
 (() => {
   const KEY = 'kg-achievements';
   const VISITED = 'kg-visited';
-  const PAGES = ['index.html', 'projects.html', 'envi.html', 'gallery.html', 'contact.html'];
+  const PAGES = ['index.html', 'projects.html', 'nightreign.html', 'envi.html', 'gallery.html', 'contact.html'];
 
   // id, title, what the popup says, and the hint shown while it is still locked
   const LIST = [
@@ -12,8 +12,8 @@
     { id: 'all-facts', title: 'Fact Finder', msg: "You read all of Keyan's Fun Facts!", hint: 'Read every fun fact on the home page.' },
     { id: 'photo-feed', title: 'Photo Feed', msg: 'You watched every photo in the About Me slideshow!', hint: 'Keep watching the About Me photos.' },
     { id: 'full-sync', title: 'Full Sync', msg: 'You reached a 100% sync rate!', hint: 'Push a sync rate all the way up.' },
-    { id: 'case-closed', title: 'Case Closed', msg: 'You read the Environmental Storytelling case study to the end!', hint: 'Read a case study to the very end.' },
-    { id: 'index', title: 'Index Operator', msg: 'You jumped to a section with the case study index!', hint: 'Try the INDEX beside the sync meter on a case study.' },
+    { id: 'case-closed', title: 'Case Closed', msg: 'You read a case study to the end!', hint: 'Read a case study to the very end.' },
+    { id: 'index', title: 'Index Operator', msg: 'You jumped to a section with the index!', hint: 'Try the INDEX beside the sync meter.' },
     { id: 'passes', title: 'Iteration Station', msg: 'You viewed every scene composition pass!', hint: 'Some case study images have more than one version.' },
     { id: 'gallery', title: 'Photo Mode', msg: 'You opened a level screenshot full size!', hint: 'Visit the level gallery and take a closer look.' },
     { id: 'explorer', title: 'Explorer', msg: 'You visited every page of the portfolio!', hint: 'Visit every page of the portfolio.' },
@@ -94,7 +94,7 @@
     if (max < 200 || !scrolled) return;
     if (window.scrollY >= max - 2) {
       unlock('full-sync');
-      if (page === 'envi.html') unlock('case-closed');
+      if (page === 'envi.html' || page === 'nightreign.html') unlock('case-closed');
     }
   };
   window.addEventListener('scroll', () => { scrolled = true; syncCheck(); }, { passive: true });

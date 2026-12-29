@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=71">
+<link rel="stylesheet" href="style.css?v=72">
 </head>
 <body class="home">
 <main>
@@ -90,7 +90,7 @@
     <li data-img="images/facts/5.jpg" data-credit="Photo: Daniel C. Griliopoulos, CC BY 2.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Goichi_Suda_-_2202138772.jpg" data-tag="SUDA51"><p>Keyan's favorite game designer is SUDA51, and his favorite studio is Grasshopper Manufacture. He enjoys their diverse catalog of strange punk culture games and licensed titles.</p></li>
     <li data-img="images/facts/6.jpg" data-credit="Photo: Balon Greyjoy, CC0" data-src="https://commons.wikimedia.org/wiki/File:20181110_Fushimi_Inari_Torii_12.jpg" data-tag="JAPAN"><p>Keyan would like to try working in the Japanese games industry someday and help make games in some of his favorite Japanese franchises, such as Resident Evil, Silent Hill, Armored Core, Gundam and Shin Megami Tensei.</p></li>
     <li data-img="images/facts/7.png" data-fit="light" data-credit="Image: Perhelion and Deu, CC0" data-src="https://commons.wikimedia.org/wiki/File:Balanced_scale_of_Justice_(blue).svg" data-tag="ETHICS"><p>Keyan wants to advocate for ethical design in game development. He is a big supporter of equal pay, of treating people with humanity, and of respecting players and development team members alike.</p></li>
-    <li data-img="images/facts/8.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:SNK_Logo_Dark.svg" data-tag="SNK"><p>In 2025, Keyan met with developers from SNK's international program when they visited DigiPen. A picture of the meeting can be found on SNK's international careers page.</p></li>
+    <li data-img="images/facts/snk.jpg" data-fit="post" data-credit="Post and photo: @SNK_recruit on X" data-tag="SNK"><p>In 2024, Keyan met with developers from SNK's international program when they visited DigiPen. A picture of the meeting can be found on SNK's international careers page.</p></li>
     <li data-img="images/facts/9.png" data-fit="light" data-credit="Logo: public domain" data-src="https://commons.wikimedia.org/wiki/File:PAX_West_logo_2017.svg" data-tag="PAX WEST"><p>Keyan has attended every PAX West since 2018 and has had the chance to meet many voice actors from games such as TF2, NieR:Automata, No More Heroes and the Final Fantasy VII remakes.</p></li>
     <li data-img="images/facts/10.jpg" data-credit="Photo: Official GDC, CC BY 2.0, cropped" data-src="https://commons.wikimedia.org/wiki/File:Game_Developers_Conference_2019_entrance,_Moscone_Center_(3).jpg" data-tag="GDC"><p>Keyan has attended GDC twice, in 2025 and 2026. Each time he met amazing people in the industry, such as Celia Hodent, Kaitlyn Jones, Al Yang and many others. He plans to keep attending if his finances allow!</p></li>
     <li data-img="images/facts/11.jpg" data-credit="Photo: Keyan Guthrie" data-tag="NETWORKING"><p>Keyan loves going to local networking events around Seattle. He has been to several for Seattle Indies and the Seattle User Researchers Group, and most recently a Conspire networking event.</p></li>
@@ -121,6 +121,16 @@
     <p>You can download the original presentations here and compare them with the finished pages.</p>
   </div>
   <article class="ai-proj">
+    <h3>Nightreign Character Select Redesign</h3>
+    <a class="ai-page" href="nightreign.html">See the finished page</a>
+    <ul class="ai-files">
+      <li>
+        <p><strong>Presentation</strong>Claude built the page from this one.</p>
+        <a class="eva-btn" data-code="PDF · 8 MB" href="presentations/nightreign-character-select.pdf" download aria-label="Download the Nightreign Character Select presentation, PDF, 8 MB"><span>Download</span></a>
+      </li>
+    </ul>
+  </article>
+  <article class="ai-proj">
     <h3>Environmental Storytelling Level</h3>
     <a class="ai-page" href="envi.html">See the finished page</a>
     <ul class="ai-files">
@@ -147,13 +157,24 @@
   <a class="scroll-cue" href="#about"><span>About me</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></a>
   <a class="eva-btn next" data-code="Click to see project timeline ▶" href="projects.html"><span>Projects</span></a>
 </nav>
+<!-- section index beside the SYNC RATE meter, same as the project pages (logic in project.js): keep one <i> tick and one <li> per section -->
+<nav class="toc" aria-label="Page sections">
+  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-code">Index</span><span class="toc-ticks" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span></button>
+  <ol class="toc-list" id="toc-list">
+    <li><a href="#top"><b>1</b>Home page</a></li>
+    <li><a href="#about"><b>2</b>About me</a></li>
+    <li><a href="#facts"><b>3</b>Fun facts</a></li>
+    <li><a href="#ai"><b>4</b>AI usage statement</a></li>
+  </ol>
+</nav>
 <!-- back to top: appears once the visitor scrolls down -->
 <a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
 <footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
-<script src="achievements.js?v=1"></script>
+<script src="achievements.js?v=2"></script>
 <script src="slideshow.js?v=2"></script>
 <script src="totop.js?v=4"></script>
 <script src="home.js?v=7"></script>
+<script src="project.js?v=5"></script>
 <script src="facts.js?v=8"></script>
 </body>
 </html>

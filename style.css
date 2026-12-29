@@ -538,6 +538,11 @@ font-weight:600;letter-spacing:.2em;line-height:1.8;color:var(--orange);text-sha
 .fact-pic.fit-light img,.fact-pic.fit-dark img{object-fit:contain}
 /* tall photos get a tall frame so nobody is cropped out */
 .fact-art:has(.fit-tall){aspect-ratio:9/16}
+/* a whole social media post: nothing cropped, with room at the top for the tag */
+.fact-art:has(.fit-post){aspect-ratio:1079/1546}
+.fact-pic.fit-post{padding-top:14.8%;background:#000}
+.fact-pic.fit-post img{object-fit:contain}
+@media (max-width:700px){.fact-art:has(.fit-post){aspect-ratio:1079/1616}.fact-pic.fit-post{padding-top:21.3%}}
 .fact-credit a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:2px}
 .fact-credit a:hover,.fact-credit a:focus-visible{color:var(--teal)}
 
@@ -618,3 +623,21 @@ box-shadow:0 0 10px rgba(255,138,61,.4),inset 0 0 10px rgba(255,138,61,.15);tran
 /* home: arrow between sections, scrolls with the page (the About me cue is in the pinned nav) */
 .section-cue{width:max-content;margin:clamp(1.5rem,5vh,3rem) auto 0;text-align:center;text-decoration:none}
 body.scrolled .section-cue{opacity:1;visibility:visible}
+
+/* original Google Forms pictures on project pages; click opens the full-size file */
+.survey a{display:block}
+.survey a:focus-visible{outline-offset:4px}
+.step .split>p{margin:0}
+.step p.after-figs,.after-figs{margin-top:2rem}
+/* timeline and budget rows */
+.plan{margin-top:2rem}
+.ledger{margin:0}
+.ledger div{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(142,242,207,.18);line-height:1.4}
+.ledger dt{flex:none;max-width:60%;color:var(--teal)}
+.ledger dd{margin:0;text-align:right}
+.ledger .total{border-bottom:0;font-weight:800}
+.ledger .total dd{color:var(--orange)}
+.art-credit{max-width:62rem;margin:4vh auto 0;padding:0 clamp(1.25rem,4vw,3rem);font-size:.85rem;color:var(--dim)}
+/* home page index: clears the pinned nav on phones, and keeps the text clear of the tab on mid-size screens */
+@media (max-width:1099.98px){.home .toc{bottom:calc(var(--nav-h,6rem) + .4rem)}}
+@media (min-width:1100px){.home .about,.home .facts,.home .ai-use{padding-left:max(clamp(1.25rem,4vw,3.5rem),calc(6rem - max(0px,(100vw - 82rem)/2)))}}

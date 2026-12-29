@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightreign Character Select Redesign | Keyan Guthrie</title>
+<meta name="description" content="A UX redesign of the Elden Ring Nightreign character select screen by Keyan Guthrie, based on player surveys, an interview and wireframe feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=72">
+<script src="project.js?v=5" defer></script>
+</head>
+<body class="project">
+<header class="top has-name"><a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>Projects</span></a><a class="top-name" href="index.html" title="Back to the home page">KEYAN GUTHRIE</a><a class="eva-btn" href="contact.html"><span>Contact</span></a></header>
+
+<main>
+  <section class="proj-hero">
+    <img src="images/nightreign/hero.jpg" alt="Elden Ring Nightreign key art: a hooded warrior raises a weapon into a swirling purple and blue night sky" width="1920" height="1080">
+    <div class="proj-hero-text">
+      <p class="ep cut" style="--d:.1s">2025 · User Experience Design II</p>
+      <h1 class="page-title squash cut" style="--d:.3s">NIGHTREIGN CHARACTER SELECT</h1>
+      <p class="lede cut" style="--d:.6s">A redesign of the character select screen in Elden Ring Nightreign, so players can see a character's abilities, lore, relics and preferred weapons before they pick one.</p>
+    </div>
+  </section>
+
+  <dl class="specs">
+    <div><dt>Year</dt><dd>2025</dd></div>
+    <div><dt>Role</dt><dd>UX designer</dd></div>
+    <div><dt>Methods</dt><dd>Google Forms surveys, player interview, Figma wireframes</dd></div>
+    <div><dt>Deliverable</dt><dd>Medium-fidelity wireframes</dd></div>
+    <div><dt>Genre</dt><dd>Co-op action roguelike</dd></div>
+  </dl>
+
+  <!-- section index: sits beside the SYNC RATE meter; opens on hover (desktop) or tap (phones) -->
+  <nav class="toc" aria-label="Page sections">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-code">Index</span><span class="toc-ticks" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></button>
+    <ol class="toc-list" id="toc-list">
+      <li><a href="#step-1"><b>1</b>The problem</a></li>
+      <li><a href="#step-2"><b>2</b>Player research</a></li>
+      <li><a href="#step-3"><b>3</b>The redesign</a></li>
+      <li><a href="#step-4"><b>4</b>Designing for DLC</a></li>
+      <li><a href="#step-5"><b>5</b>Production plan</a></li>
+      <li><a href="#step-6"><b>6</b>Going forward</a></li>
+    </ol>
+  </nav>
+
+  <article class="proj-body">
+
+    <section class="step" id="step-1">
+      <p class="step-num">1</p>
+      <h2>The problem</h2>
+      <p>For this class we picked a game we like and worked on improving one part of its user experience. I chose Elden Ring Nightreign and its character select screen.</p>
+      <p>Nightreign hides a lot of details to encourage exploration. That works well for secrets, but players need some of that information to choose a character. The character select screen doesn't show which weapons and items suit each character's attribute scaling.</p>
+      <div class="pair">
+        <figure><img src="images/nightreign/select-default.jpg" alt="Nightreign's character select screen: eight character portraits on the left and the Duchess standing in the middle, with no stats or ability text" width="1571" height="859" loading="lazy"><figcaption>The default character select screen</figcaption></figure>
+        <figure><img src="images/nightreign/select-detailed.jpg" alt="The same screen with the detailed view turned on, which adds three ability descriptions on the right side" width="1591" height="873" loading="lazy"><figcaption>The detailed view only adds ability descriptions</figcaption></figure>
+      </div>
+      <h3>The information already exists</h3>
+      <p>The game has a better character screen in its Visual Codex, an in-game wiki kept in a completely separate menu. It shows each character's lore, weapon preference and attributes. I wanted to find out if combining the codex with character select would help players.</p>
+      <figure class="wide"><img src="images/nightreign/codex.jpg" alt="The Visual Codex page for Ironeye, showing a character portrait, a short backstory, a preference for bows and a list of attribute grades" width="1600" height="780" loading="lazy"><figcaption>The Visual Codex entry for Ironeye</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-2">
+      <p class="step-num">2</p>
+      <h2>Player research</h2>
+      <!-- survey pictures come straight from Google Forms; each links to its full-size file -->
+      <div class="split rev">
+        <p>I ran a Google Forms survey with 8 participants. Four had played Nightreign and four hadn't, so I could compare what experienced and new players understood. Team composition matters in a co-op roguelike, and players need to know what each character does to build a good team.</p>
+        <figure class="survey"><a href="images/nightreign/survey/played.png" title="Open full size"><img src="images/nightreign/survey/played.png" alt="Google Forms pie chart. Have you played Elden Ring Nightreign? 8 responses: 50% yes, 50% no" width="975" height="410" loading="lazy"></a><figcaption>Half of the participants had played Nightreign</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure class="survey"><a href="images/nightreign/survey/enough-info.png" title="Open full size"><img src="images/nightreign/survey/enough-info.png" alt="Google Forms pie chart. Does this character select screen tell you enough information about what each character does? 8 responses: 87.5% no, 12.5% yes" width="975" height="410" loading="lazy"></a><figcaption>7 of 8 said the default screen lacks information</figcaption></figure>
+        <figure class="survey"><a href="images/nightreign/survey/detailed-view.png" title="Open full size"><img src="images/nightreign/survey/detailed-view.png" alt="Google Forms pie chart. Does the detailed view give a better idea of what a character does? 8 responses: 87.5% yes, 12.5% no" width="975" height="410" loading="lazy"></a><figcaption>7 of 8 said the detailed view helps</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure class="survey"><a href="images/nightreign/survey/aware.png" title="Open full size"><img src="images/nightreign/survey/aware.png" alt="Google Forms pie chart. If you have over 5 hours in the game, are you aware of each character's weapon preference and stat scaling? 4 responses: 50% yes, 25% no, 25% some of them" width="975" height="442" loading="lazy"></a><figcaption>Two of the four Nightreign players knew about every character</figcaption></figure>
+        <figure class="survey"><a href="images/nightreign/survey/found-out.png" title="Open full size"><img src="images/nightreign/survey/found-out.png" alt="Google Forms pie chart. How did you find out about weapon preference and stat scaling? 4 responses: 50% in-game codex, 25% word of mouth, 25% both in-game codex and online guide" width="975" height="442" loading="lazy"></a><figcaption>Most of them found it in the codex</figcaption></figure>
+      </div>
+      <p class="after-figs">Players found the detailed view easy to read, and the ability icons and labels explained each skill. It still didn't show them who the character is or how to play them well.</p>
+      <figure class="survey wide"><a href="images/nightreign/survey/detailed-helpful.png" title="Open full size"><img src="images/nightreign/survey/detailed-helpful.png" alt="Google Forms written answers about the detailed view. Players say it is simple to read, abilities are clearly labeled, and one says they still wouldn't know how to play the character well" width="975" height="497" loading="lazy"></a><figcaption>What players found helpful in the detailed view</figcaption></figure>
+      <h3>What players asked for</h3>
+      <ul>
+        <li>Abilities that are easier to see</li>
+        <li>Stat scaling, preferred weapons and ability icons on the character images</li>
+        <li>Playstyle summaries, short backstories and personality traits</li>
+        <li>A way to compare stats, and control guidance for new players</li>
+      </ul>
+      <figure class="survey wide"><a href="images/nightreign/survey/suggestions.png" title="Open full size"><img src="images/nightreign/survey/suggestions.png" alt="Google Forms written answers with suggestions, including stat scaling, ability medals on character images, playstyle descriptions, controls and a brief character origin" width="813" height="437" loading="lazy"></a><figcaption>Suggestions for the character select screen</figcaption></figure>
+      <h3>Looking at similar games</h3>
+      <p>I also asked about character select screens in other roguelikes. Only two of the eight participants had played any of the games I listed. One liked how specific the ability information is in Risk of Rain 2. The other liked that Slay the Spire keeps it simple and gives each character space to show personality.</p>
+      <div class="pair">
+        <figure class="survey"><a href="images/nightreign/survey/roguelikes.png" title="Open full size"><img src="images/nightreign/survey/roguelikes.png" alt="Google Forms bar chart. Have you played any of these other roguelikes? 8 responses: Slay the Spire 2, Risk of Rain 2 2, Darkest Dungeon 1, Gunfire Reborn 0, none of these 6" width="975" height="463" loading="lazy"></a><figcaption>Six participants hadn't played any of these games</figcaption></figure>
+        <figure class="survey"><a href="images/nightreign/survey/similar-games.png" title="Open full size"><img src="images/nightreign/survey/similar-games.png" alt="Google Forms written answers. One player liked how specific Risk of Rain 2 is, and another liked that Slay the Spire is simple and gives the character space" width="975" height="401" loading="lazy"></a><figcaption>What players liked about those screens</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure><img src="images/nightreign/risk-of-rain-2.jpg" alt="Risk of Rain 2 character select: the Captain in the middle, with a panel on the left describing each of his skills" width="1600" height="899" loading="lazy"><figcaption>Risk of Rain 2 character select</figcaption></figure>
+        <figure><img src="images/nightreign/slay-the-spire.jpg" alt="Slay the Spire character select for four characters, each with large artwork, a two-line description and a starting relic" width="1600" height="898" loading="lazy"><figcaption>Slay the Spire character select</figcaption></figure>
+      </div>
+      <h3>Interviewing an experienced player</h3>
+      <p>I interviewed my most experienced participant, who had 257 hours in Nightreign.</p>
+      <ul class="results">
+        <li><strong>Sorting characters by role:</strong> Not needed, because relics let players customize any character for different roles.</li>
+        <li><strong>Ability descriptions:</strong> Too vague at first. They made more sense after testing them in a run or in the training area.</li>
+        <li><strong>Preferred weapons and stat scaling:</strong> Useful on the select screen for new and experienced players.</li>
+        <li><strong>Requests:</strong> Show the relics each character has equipped, and let players quickly swap the relic goblets they made in the Relic Rites menu.</li>
+      </ul>
+    </section>
+
+    <section class="step" id="step-3">
+      <p class="step-num">3</p>
+      <h2>The redesign</h2>
+      <p>I made a medium-fidelity wireframe by hand in Figma that combines character select with the parts of the codex players were missing. It adds four things to the screen:</p>
+      <ul>
+        <li><strong>Preferred weapons</strong> beside the character icons, so players know what to look for in a run</li>
+        <li><strong>Attributes</strong> with a letter grade for each stat, like the codex</li>
+        <li><strong>Equipped relics</strong>, which came from the interview</li>
+        <li><strong>Character lore</strong> above the passive ability, character skill and ultimate art</li>
+      </ul>
+      <figure class="wide"><img src="images/nightreign/wireframe-1.jpg" alt="Wireframe of the redesigned screen: eight character icons with preferred weapons, attributes and equipped relics beside them, tall character art in the center, and lore above three abilities on the right" width="1600" height="900" loading="lazy"><figcaption>First redesign, made in Figma for the game's eight original characters</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-4">
+      <p class="step-num">4</p>
+      <h2>Designing for DLC</h2>
+      <p>Next I had to pivot the design to fit more playable characters from future DLC. I made this project in October 2025, a month before the exact DLC details were announced in November 2025. Without those details, I planned for four new characters. The DLC ended up adding two.</p>
+      <h3>First DLC layout</h3>
+      <p>Working in Figma again, I widened the icon grid by hand to hold 12 characters and moved the weapons, relics and attributes under the character art. Then I sent out another survey, which got 6 responses.</p>
+      <figure class="wide"><img src="images/nightreign/wireframe-2.jpg" alt="First DLC wireframe: a grid of twelve character icons, wide character art with weapons, relics and attributes below it, and lore and abilities on the right" width="1600" height="900" loading="lazy"><figcaption>First DLC layout in Figma, with short and wide character art</figcaption></figure>
+      <p class="after-figs">The feedback pointed out a few problems:</p>
+      <ul>
+        <li>The layout was neat, but it could feel clunky and less natural than the original</li>
+        <li>Vertical character art would work better than horizontal</li>
+        <li>Abilities should trade places with preferred weapons, since they help players choose a character</li>
+        <li>There were a lot of elements on screen, and a scrolling character list could help</li>
+      </ul>
+      <figure class="survey wide"><a href="images/nightreign/survey/dlc1-improve.png" title="Open full size"><img src="images/nightreign/survey/dlc1-improve.png" alt="Google Forms written answers. What needs to be improved on this redesign? 6 responses, covering clunkiness, swapping abilities with preferred weapons, vertical character art and the number of elements" width="1353" height="771" loading="lazy"></a><figcaption>Feedback on the first DLC layout</figcaption></figure>
+      <h3>Second DLC layout</h3>
+      <p>For the second version I went back into Figma, made the character art taller and put the lore directly under it. Weapons, relics, attributes and abilities are now grouped together on the right.</p>
+      <figure class="wide"><img src="images/nightreign/wireframe-3.jpg" alt="Second DLC wireframe: twelve character icons on the left, character art with lore underneath in the center, and all weapons, relics, attributes and abilities grouped on the right" width="1600" height="903" loading="lazy"><figcaption>Second DLC layout in Figma, with lore under the character art</figcaption></figure>
+      <figure class="survey wide"><a href="images/nightreign/survey/dlc2-rating.png" title="Open full size"><img src="images/nightreign/survey/dlc2-rating.png" alt="Google Forms bar chart. On a scale of 1 to 5, how well does the redesign accommodate four new characters while maintaining the strengths of the original design? 6 responses: five gave it 4 and one gave it 5" width="1330" height="622" loading="lazy"></a><figcaption>Five participants rated the redesign 4 out of 5, and one gave it a 5</figcaption></figure>
+      <div class="cols after-figs">
+        <div>
+          <h3>What worked</h3>
+          <p>Participants liked having the lore under the art, because they could look at the character and read their story in the same place. They also saw a clear separation between choosing a character, viewing them and reading their stats.</p>
+        </div>
+        <div>
+          <h3>What still needed work</h3>
+          <p>One participant had to look back and forth between the icons and the weapon stats. Others wanted abilities and ultimates to stand out more, and felt lore didn't need the center of the screen. The number of elements was still high.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <figure class="survey"><a href="images/nightreign/survey/dlc2-like.png" title="Open full size"><img src="images/nightreign/survey/dlc2-like.png" alt="Google Forms written answers. What aspects do you like on this alternative redesign? 6 responses, mostly about the lore being under the character art" width="1351" height="694" loading="lazy"></a><figcaption>What participants liked about the second layout</figcaption></figure>
+        <figure class="survey"><a href="images/nightreign/survey/dlc2-improve.png" title="Open full size"><img src="images/nightreign/survey/dlc2-improve.png" alt="Google Forms written answers. What needs to be improved on this alternative redesign? 6 responses, covering weapon stats being far from the icons, abilities needing more emphasis and lore taking up the center" width="1350" height="772" loading="lazy"></a><figcaption>What participants wanted improved</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="step-5">
+      <p class="step-num">5</p>
+      <h2>Production plan</h2>
+      <p>The assignment also asked what it would take to build the first redesign. I estimated about 10 weeks and $16,500.</p>
+      <div class="cols plan">
+        <div>
+          <h3>Timeline</h3>
+          <dl class="ledger">
+            <div><dt>Weeks 1–2</dt><dd>Research and final requirements</dd></div>
+            <div><dt>Weeks 3–4</dt><dd>Wireframe design and approval</dd></div>
+            <div><dt>Weeks 5–6</dt><dd>High-fidelity mockups and interactive prototype</dd></div>
+            <div><dt>Weeks 7–8</dt><dd>Development and integration</dd></div>
+            <div><dt>Week 9</dt><dd>Internal testing and iteration</dd></div>
+            <div><dt>Week 10</dt><dd>Final adjustments and release</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Budget</h3>
+          <dl class="ledger">
+            <div><dt>Design and wireframing</dt><dd>$3,000</dd></div>
+            <div><dt>Development and integration</dt><dd>$10,000</dd></div>
+            <div><dt>QA testing</dt><dd>$2,000</dd></div>
+            <div><dt>Project management and misc.</dt><dd>$1,500</dd></div>
+            <div class="total"><dt>Total</dt><dd>$16,500</dd></div>
+          </dl>
+        </div>
+      </div>
+      <h3>Team</h3>
+      <p>The plan calls for a UX/UI designer, a game designer, a front-end developer, a QA tester and a project manager.</p>
+    </section>
+
+    <section class="step" id="step-6">
+      <p class="step-num">6</p>
+      <h2>Going forward</h2>
+      <div class="cols">
+        <div>
+          <h3>What I'd do next</h3>
+          <p>I'd keep testing new layouts with players. Scrolling sections or drop-down menus could cut down the number of elements on screen, and changing the size of each element would bring abilities forward. These changes may add development time and cost.</p>
+        </div>
+        <div>
+          <h3>How it helps players</h3>
+          <p>New players could learn a character without searching a separate menu. Experienced players could check their relics and plan a team from one screen.</p>
+        </div>
+      </div>
+    </section>
+
+  </article>
+
+  <p class="art-credit">Elden Ring Nightreign artwork and screenshots © FromSoftware / Bandai Namco Entertainment. Risk of Rain 2 and Slay the Spire screenshots belong to their respective owners. This is a student project and isn't affiliated with them.</p>
+
+  <nav class="proj-foot" aria-label="Project navigation">
+    <a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>All projects</span></a>
+    <a class="eva-btn next" data-code="NEXT ▶" href="contact.html"><span>Contact</span></a>
+  </nav>
+</main>
+<footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
+<!-- back to top: appears once the visitor scrolls down -->
+<a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
+<script src="achievements.js?v=2"></script>
+<script src="totop.js?v=4"></script>
+</body>
+</html>
