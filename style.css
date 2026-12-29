@@ -665,3 +665,13 @@ background:rgba(0,0,0,.94);border:2px solid var(--orange);box-shadow:0 0 14px rg
 .hero-foot.cut{clip-path:none!important}
 /* phones: the open menu reaches under the back-to-top button, so that button steps aside until the menu closes */
 @media (max-width:600px){body.home.scrolled:has(.menu[open]) .to-top{opacity:0;visibility:hidden}}
+/* phones: timeline slideshow labels and progress bar sit in a strip under the picture so they don't cover it */
+@media (max-width:760px){
+.reel{aspect-ratio:auto;background:#000}
+.reel-frames{position:relative;inset:auto;display:block;height:auto;aspect-ratio:16/9;overflow:hidden}
+.reel-frames::after{display:none}
+.reel-hud{position:static;padding:.6rem .7rem .5rem;border-top:1px solid rgba(142,242,207,.35)}
+.reel-bar{position:static;padding:0 .7rem .7rem}}
+/* tag always on its own line and the label on one line, so the strip keeps the same height as pictures change */
+@media (max-width:520px){.reel-hud{flex-direction:column;align-items:flex-start;gap:.4rem}.reel-step{white-space:nowrap}}
+@media (max-width:360px){.reel-step{font-size:.76rem;letter-spacing:0}}
