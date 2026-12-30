@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft Inventory Redesign | Keyan Guthrie</title>
+<meta name="description" content="A UX redesign of the Minecraft inventory screen by Keyan Guthrie, with an auto-sort button based on player surveys. Submitted to Mojang for review in a contest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=77">
+<script src="project.js?v=6" defer></script>
+</head>
+<body class="project">
+<header class="top has-name"><a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>Projects</span></a><a class="top-name" href="index.html" title="Back to the home page">KEYAN GUTHRIE</a><a class="eva-btn" href="contact.html"><span>Contact</span></a></header>
+
+<main>
+  <section class="proj-hero">
+    <img src="images/minecraft/hero.jpg" alt="Minecraft key art: two characters rest on a fallen birch log in a bright forest while bees fly around a hive" width="1920" height="1080">
+    <div class="proj-hero-text">
+      <p class="ep cut" style="--d:.1s">2025 · User Experience Design II</p>
+      <h1 class="page-title squash cut" style="--d:.3s">MINECRAFT INVENTORY</h1>
+      <p class="lede cut" style="--d:.6s">A redesign of Minecraft's inventory screen with a button that sorts items into categories. My professor submitted it to Mojang for review in a contest.</p>
+    </div>
+  </section>
+
+  <dl class="specs">
+    <div><dt>Year</dt><dd>2025</dd></div>
+    <div><dt>Role</dt><dd>UX designer</dd></div>
+    <div><dt>Methods</dt><dd>Google Forms surveys, research on mods and similar games, wireframes</dd></div>
+    <div><dt>Submitted to</dt><dd>Mojang, for a contest</dd></div>
+    <div><dt>Genre</dt><dd>Survival sandbox</dd></div>
+  </dl>
+
+  <!-- section index: sits beside the SYNC RATE meter; opens on hover (desktop) or tap (phones) -->
+  <nav class="toc" aria-label="Page sections">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-code">Index</span><span class="toc-ticks" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></span></button>
+    <ol class="toc-list" id="toc-list">
+      <li><a href="#step-1"><b>1</b>The current inventory</a></li>
+      <li><a href="#step-2"><b>2</b>Asking players</a></li>
+      <li><a href="#step-3"><b>3</b>Mods and Terraria</a></li>
+      <li><a href="#step-4"><b>4</b>The redesign</a></li>
+      <li><a href="#step-5"><b>5</b>Testing the idea</a></li>
+      <li><a href="#step-6"><b>6</b>Going forward</a></li>
+    </ol>
+  </nav>
+
+  <article class="proj-body" data-zoom>
+
+    <section class="step" id="step-1">
+      <p class="step-num">1</p>
+      <h2>The current inventory</h2>
+      <p>I made this redesign in fall 2025 for User Experience Design II. My professor for the class is on the Mojang team and submitted it to Mojang for review in a contest.</p>
+      <p>Minecraft's inventory has stayed basically the same for as long as players remember. Version 1.12 added a recipe book, which unlocks recipes as players collect ingredients. I felt the inventory was overdue for another update.</p>
+      <div class="pair">
+        <figure><img src="images/minecraft/inventory.jpg" alt="Minecraft's inventory screen: armor slots and the character at the top left, a small crafting grid at the top right, and three rows of storage above the hotbar" width="1600" height="781" loading="lazy"><figcaption>The current inventory</figcaption></figure>
+        <figure><img src="images/minecraft/recipe-book.jpg" alt="The recipe book open beside the inventory, with a search bar, category tabs and a grid of recipes outlined in red" width="1200" height="560" loading="lazy"><figcaption>The recipe book, added in version 1.12</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="step-2">
+      <p class="step-num">2</p>
+      <h2>Asking players</h2>
+      <!-- survey pictures come straight from Google Forms -->
+      <div class="split rev">
+        <p>I surveyed 6 Minecraft players to find out what bothers them about the inventory and what they would add. Most were already happy with it. Four rated it 5 out of 5, one gave it a 4 and one gave it a 3. I needed another question to find out what could still be better.</p>
+        <figure class="survey"><img src="images/minecraft/survey/satisfaction.png" alt="Google Forms bar chart. On a scale of 1 to 5 how satisfied are you with the current Minecraft inventory UI? 6 responses: four gave it 5, one gave it 4 and one gave it 3" width="2199" height="1044" loading="lazy"><figcaption>Satisfaction with the current inventory</figcaption></figure>
+      </div>
+      <p class="after-figs">When I asked what the UI could do better, organization came up. One player said every item is treated as equally useful. Another wanted a quick way to sort, like in Terraria.</p>
+      <figure class="survey wide"><img src="images/minecraft/survey/do-better.png" alt="Google Forms written answers. What is something that stands out to you that you think the UI could potentially do better? Answers include the lack of separation of items, a way to sort very quickly like Terraria, and visual interest" width="1357" height="576" loading="lazy"><figcaption>What players think the inventory could do better</figcaption></figure>
+      <h3>How players would organize it</h3>
+      <ul>
+        <li>Split the 3×9 grid into three sections</li>
+        <li>Keep sorting in chests instead of adding it to the menu</li>
+        <li>Add a filter menu that turns auto-sorting on and off</li>
+      </ul>
+      <h3>Problem statement</h3>
+      <p>Players are generally satisfied with the current inventory, but they want a clear and efficient way to organize and sort it.</p>
+    </section>
+
+    <section class="step" id="step-3">
+      <p class="step-num">3</p>
+      <h2>Mods and Terraria</h2>
+      <p>Next I looked at how other people have handled sorting. Inventory Management, a mod by Roundaround, adds a quick sort button that puts the inventory in alphabetical order.</p>
+      <figure class="wide"><img src="images/minecraft/mod-button.jpg" alt="A chest and the player's inventory with the mod installed. Small buttons run down the right side, and one is labeled Sort inventory" width="1600" height="856" loading="lazy"><figcaption>The mod's sort button beside the inventory</figcaption></figure>
+      <div class="pair">
+        <figure><img src="images/minecraft/mod-before.jpg" alt="An inventory with blocks, tools, armor and food scattered across the grid with gaps between them" width="984" height="526" loading="lazy"><figcaption>Before sorting</figcaption></figure>
+        <figure><img src="images/minecraft/mod-after.jpg" alt="The same inventory after sorting, with every item packed together from the top left" width="984" height="526" loading="lazy"><figcaption>After sorting</figcaption></figure>
+      </div>
+      <div class="split rev after-figs">
+        <p>I also studied Terraria, since a survey answer brought it up. Its inventory has separate slots for specific kinds of items, such as weapons, armor and accessories.</p>
+        <figure><img src="images/minecraft/terraria.jpg" alt="Terraria's inventory: a main grid of items, a crafting list on the left, and separate columns of slots for armor, accessories and other equipment" width="557" height="577" loading="lazy"><figcaption>Terraria's inventory</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="step-4">
+      <p class="step-num">4</p>
+      <h2>The redesign</h2>
+      <p>I added an auto-sort button to the inventory screen. Turning it on sorts the player's items into three categories, which are tools and weapons, building blocks, and consumables. Players can change the categories in the settings menu.</p>
+      <p>I kept the look and layout of the original menu so it would still feel familiar to longtime players.</p>
+      <figure class="wide"><img src="images/minecraft/auto-sort.jpg" alt="Wireframe of the redesigned inventory. An Auto Sort Toggle sits under the crafting grid. The storage grid is split into pink slots for tools and weapons, gray slots for building blocks and blue slots for consumables and consumable craftables" width="1600" height="978" loading="lazy"><figcaption>The auto-sort button and the three categories</figcaption></figure>
+      <h3>Categories that change size</h3>
+      <p>Each category grows or shrinks based on how many of those items the player is carrying. Someone holding a lot of tools gets more tool slots, and the other sections shrink to make room.</p>
+      <figure class="wide"><img src="images/minecraft/scaling.jpg" alt="Three wireframes of the same inventory. The sections start out equal, then the pink tool section grows to five columns, then the blue consumable section grows to six" width="1414" height="685" loading="lazy"><figcaption>The sections resize as the player's items change</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-5">
+      <p class="step-num">5</p>
+      <h2>Testing the idea</h2>
+      <div class="split rev">
+        <p>I sent out a second survey about the design and got 4 responses. Two players rated its usefulness 4 out of 5, one gave it a 5 and one gave it a 2.</p>
+        <figure class="survey"><img src="images/minecraft/survey/useful.png" alt="Google Forms bar chart. On a scale of 1 to 5 how useful do you find this addition? 4 responses: one gave it 2, two gave it 4 and one gave it 5" width="2199" height="1044" loading="lazy"><figcaption>How useful players found the redesign</figcaption></figure>
+      </div>
+      <div class="cols after-figs">
+        <div>
+          <h3>What worked</h3>
+          <p>Players liked the idea of grouping items by type, and one said any kind of automatic sorting would be useful.</p>
+        </div>
+        <div>
+          <h3>What needed work</h3>
+          <p>One player found the categories too broad and asked what happens when they hold uneven amounts of items. The resizing sections were meant to handle that, so I need to explain them more clearly. Pink and blue also didn't tell players what each section was for.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <figure class="survey"><img src="images/minecraft/survey/reasoning.png" alt="Google Forms written answers explaining the ratings. Players say sorting by item type would help, that any automatic sorting would be useful, and that the categories seem too broad" width="1297" height="519" loading="lazy"><figcaption>Why players gave those ratings</figcaption></figure>
+        <figure class="survey"><img src="images/minecraft/survey/improve.png" alt="Google Forms written answers about what to improve: a way to turn the feature on or off, an options page for sorting rules, clearer colors with more separation, and horizontal sorting" width="1294" height="590" loading="lazy"><figcaption>What players wanted improved</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="step-6">
+      <p class="step-num">6</p>
+      <h2>Going forward</h2>
+      <p>The second survey gave me two things to work on next.</p>
+      <div class="cols">
+        <div>
+          <h3>More player control</h3>
+          <ul>
+            <li>An options menu for sorting</li>
+            <li>Sorting by type, quantity, rarity or custom filters</li>
+            <li>Horizontal and vertical sorting</li>
+            <li>Moving items by hand while sorting is on</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Clearer visuals</h3>
+          <ul>
+            <li>Icons and colors that match each category, in place of pink and blue</li>
+            <li>Spacing, dividers or subtle backgrounds between groups</li>
+            <li>A short animation when sorting happens</li>
+          </ul>
+        </div>
+      </div>
+      <p class="after-figs">Presets and custom categories could come in a later phase.</p>
+    </section>
+
+  </article>
+
+  <p class="art-credit">Minecraft artwork and screenshots © Mojang Studios / Microsoft. The Inventory Management mod is by Roundaround, and the Terraria screenshot belongs to Re-Logic. This is a student project and isn't an official Minecraft product.</p>
+
+  <nav class="proj-foot" aria-label="Project navigation">
+    <a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>All projects</span></a>
+    <a class="eva-btn next" data-code="NEXT ▶" href="contact.html"><span>Contact</span></a>
+  </nav>
+</main>
+<footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
+<!-- back to top: appears once the visitor scrolls down -->
+<a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
+<script src="achievements.js?v=4"></script>
+<script src="totop.js?v=4"></script>
+</body>
+</html>

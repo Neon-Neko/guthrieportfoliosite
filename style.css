@@ -743,3 +743,10 @@ figcaption a{color:var(--teal);text-decoration:underline;text-underline-offset:.
 .tile-play{position:absolute;right:.5rem;bottom:.5rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-size:.9rem;
 color:var(--teal);background:rgba(0,0,0,.72);border:2px solid var(--teal);border-radius:4px}
 [data-zoom] .tile img{height:auto}
+/* timeline controls: filter and sort */
+.timeline-controls{display:grid;gap:.8rem;margin:0 1rem 3rem}
+.timeline-controls .pass-tabs{justify-content:center;margin:0}
+.timeline-controls button{min-height:2.75rem;padding:.35rem 1.2rem;font-size:1rem}
+.timeline-controls[hidden],.card[hidden],.card .year[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:480px){.timeline-controls{margin-inline:.5rem}.timeline-controls .pass-tabs{gap:.4rem}.timeline-controls button{padding:.35rem .6rem;font-size:clamp(.74rem,3.6vw,.9rem);min-width:0;white-space:nowrap}}

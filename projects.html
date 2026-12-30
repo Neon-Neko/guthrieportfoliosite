@@ -7,58 +7,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=76">
-<script src="main.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=77">
+<script src="main.js?v=4" defer></script>
 </head>
 <body>
 <header class="top"><a class="eva-btn" data-code="◀ BACK" href="index.html"><span>Return to home</span></a><a class="eva-btn" href="contact.html"><span>Contact</span></a></header>
 <main>
   <h1 class="page-title squash cut">PROJECTS</h1>
-  <p class="lede cut" style="--d:.6s">Every episode is a project. Scroll down to follow my growth as a designer, starting with my earliest work.</p>
+  <p class="lede cut" style="--d:.6s">Every episode is a project. Use the buttons to pick which projects you see and what order they're in.</p>
 
-  <!-- COPY ONE <li class="card"> BLOCK PER PROJECT. Newest goes last. -->
+  <!-- filter and sort: main.js shows these and does the work. Without JavaScript the full list stays newest first -->
+  <div class="timeline-controls" hidden>
+    <div class="pass-tabs" role="group" aria-label="Show projects">
+      <button type="button" data-show="all" aria-pressed="true">Both</button>
+      <button type="button" data-show="ux" aria-pressed="false">UX projects</button>
+      <button type="button" data-show="level" aria-pressed="false">Level projects</button>
+    </div>
+    <div class="pass-tabs" role="group" aria-label="Sort projects">
+      <button type="button" data-sort="newest" aria-pressed="true">Latest to oldest</button>
+      <button type="button" data-sort="oldest" aria-pressed="false">Oldest to latest</button>
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-filter-status></p>
+
+  <!-- COPY ONE <li class="card"> BLOCK PER PROJECT. Newest goes first. data-type is "ux", "level" or "ux level".
+       Every card has a year heading; add hidden to it when the card above is from the same year (main.js keeps this right while filtering). -->
   <ol class="timeline">
-    <li class="card">
-      <p class="ep">Episode 1</p>
-      <h2 class="year squash">2025</h2>
-      <h3>Nightreign Character Select Redesign</h3>
-      <a class="reel" href="nightreign.html" aria-label="Progress of the Nightreign character select redesign, shown in three wireframes. Opens the full process."
-         data-frames='[["images/nightreign/reel/wireframe-1.jpg","First redesign"],["images/nightreign/reel/wireframe-2.jpg","DLC layout 1"],["images/nightreign/reel/wireframe-3.jpg","DLC layout 2"]]'>
-        <span class="reel-frames">
-          <img class="on" src="images/nightreign/reel/wireframe-1.jpg" alt="" width="960" height="540" loading="lazy">
-        </span>
-        <span class="reel-hud" aria-hidden="true">
-          <span class="reel-tag">WIREFRAMES</span>
-          <span class="reel-step"><b data-reel-num>01</b> / 03 · <span data-reel-label>First redesign</span></span>
-        </span>
-        <span class="reel-bar" aria-hidden="true"></span>
-      </a>
-      <p class="body">A UX redesign of the character select screen in Elden Ring Nightreign. I surveyed players about what the screen was missing, then made wireframes by hand in Figma that add lore, relics, attributes and preferred weapons. A second round of layouts makes room for DLC characters.</p>
-      <p class="tags">UX design · Surveys · Player interview · Figma · Wireframes</p>
-      <a class="eva-btn next" data-code="OPEN FILE ▶" href="nightreign.html"><span>View the full process</span></a>
-    </li>
-    <!-- same year as the card above, so the big year heading is not repeated -->
-    <li class="card">
-      <p class="ep">Episode 2</p>
-      <h3>Environmental Storytelling Level</h3>
-      <!-- development progress reel: blockout to final; click opens the case study -->
-      <a class="reel" href="envi.html" aria-label="Development progress of the Environmental Storytelling Level, shown in nine stages. Opens the full process."
-         data-frames='[["images/envi/reel/building-blockout.jpg","Blockout"],["images/envi/reel/building-final.jpg","Prototype"],["images/envi/reel/interior-blockout.jpg","Interior blockout"],["images/envi/reel/interior-final.jpg","Interior prototype"],["images/envi/reel/interior-lighting.jpg","Lighting pass"],["images/envi/reel/comp-1.jpg","Composition pass 1"],["images/envi/reel/comp-3.jpg","Composition pass 3"],["images/envi/reel/comp-5.jpg","Composition pass 5"],["images/envi/reel/comp-final.jpg","Final scene"]]'>
-        <span class="reel-frames">
-          <img class="on" src="images/envi/reel/building-blockout.jpg" alt="" width="960" height="540" loading="lazy">
-        </span>
-        <span class="reel-hud" aria-hidden="true">
-          <span class="reel-tag">DEV PROGRESS</span>
-          <span class="reel-step"><b data-reel-num>01</b> / 09 · <span data-reel-label>Blockout</span></span>
-        </span>
-        <span class="reel-bar" aria-hidden="true"></span>
-      </a>
-      <p class="body">A first-person horror level in Unreal Editor for Fortnite where lighting and fog carry the story. The main scene went through six composition passes. I also playtested it for navigation and story, and built a custom flashlight in Verse.</p>
-      <p class="tags">UEFN · Verse · Level design · Environmental storytelling</p>
-      <a class="eva-btn next" data-code="OPEN FILE ▶" href="envi.html"><span>View the full process</span></a>
-    </li>
-    <li class="card">
-      <p class="ep">Episode 3</p>
+    <li class="card" data-type="ux">
+      <p class="ep">Episode 4</p>
       <h2 class="year squash">2026</h2>
       <h3>Nitro Guzzler</h3>
       <a class="reel" href="nitroguzzler.html" aria-label="Development progress of my work on Nitro Guzzler, shown in nine stages. Opens the full process."
@@ -76,12 +52,70 @@
       <p class="tags">Unreal Engine · Figma · GIMP · UI/UX · Game design · Playtesting</p>
       <a class="eva-btn next" data-code="OPEN FILE ▶" href="nitroguzzler.html"><span>View the full process</span></a>
     </li>
+    <li class="card" data-type="level">
+      <p class="ep">Episode 3</p>
+      <h2 class="year squash">2025</h2>
+      <h3>Environmental Storytelling Level</h3>
+      <!-- development progress reel: blockout to final; click opens the case study -->
+      <a class="reel" href="envi.html" aria-label="Development progress of the Environmental Storytelling Level, shown in nine stages. Opens the full process."
+         data-frames='[["images/envi/reel/building-blockout.jpg","Blockout"],["images/envi/reel/building-final.jpg","Prototype"],["images/envi/reel/interior-blockout.jpg","Interior blockout"],["images/envi/reel/interior-final.jpg","Interior prototype"],["images/envi/reel/interior-lighting.jpg","Lighting pass"],["images/envi/reel/comp-1.jpg","Composition pass 1"],["images/envi/reel/comp-3.jpg","Composition pass 3"],["images/envi/reel/comp-5.jpg","Composition pass 5"],["images/envi/reel/comp-final.jpg","Final scene"]]'>
+        <span class="reel-frames">
+          <img class="on" src="images/envi/reel/building-blockout.jpg" alt="" width="960" height="540" loading="lazy">
+        </span>
+        <span class="reel-hud" aria-hidden="true">
+          <span class="reel-tag">DEV PROGRESS</span>
+          <span class="reel-step"><b data-reel-num>01</b> / 09 · <span data-reel-label>Blockout</span></span>
+        </span>
+        <span class="reel-bar" aria-hidden="true"></span>
+      </a>
+      <p class="body">A first-person horror level in Unreal Editor for Fortnite where lighting and fog carry the story. The main scene went through six composition passes. I also playtested it for navigation and story, and built a custom flashlight in Verse.</p>
+      <p class="tags">UEFN · Verse · Level design · Environmental storytelling</p>
+      <a class="eva-btn next" data-code="OPEN FILE ▶" href="envi.html"><span>View the full process</span></a>
+    </li>
+    <li class="card" data-type="ux">
+      <p class="ep">Episode 2</p>
+      <h2 class="year squash" hidden>2025</h2>
+      <h3>Minecraft Inventory Redesign</h3>
+      <a class="reel" href="minecraft.html" aria-label="Wireframes of the Minecraft inventory redesign. Opens the full process."
+         data-frames='[["images/minecraft/reel/auto-sort.jpg","Auto-sort button"],["images/minecraft/reel/scaling.jpg","Resizing categories"]]'>
+        <span class="reel-frames">
+          <img class="on" src="images/minecraft/reel/auto-sort.jpg" alt="" width="960" height="540" loading="lazy">
+        </span>
+        <span class="reel-hud" aria-hidden="true">
+          <span class="reel-tag">WIREFRAMES</span>
+          <span class="reel-step"><b data-reel-num>01</b> / 02 · <span data-reel-label>Auto-sort button</span></span>
+        </span>
+        <span class="reel-bar" aria-hidden="true"></span>
+      </a>
+      <p class="body">A UX redesign of the Minecraft inventory with a button that sorts items into categories. The idea came from a player survey, and I ran a second one to test it. My UX professor, who is on the Mojang team, submitted it to Mojang for review in a contest.</p>
+      <p class="tags">UX design · Surveys · Competitive research · Wireframes</p>
+      <a class="eva-btn next" data-code="OPEN FILE ▶" href="minecraft.html"><span>View the full process</span></a>
+    </li>
+    <li class="card" data-type="ux">
+      <p class="ep">Episode 1</p>
+      <h2 class="year squash" hidden>2025</h2>
+      <h3>Nightreign Character Select Redesign</h3>
+      <a class="reel" href="nightreign.html" aria-label="Progress of the Nightreign character select redesign, shown in three wireframes. Opens the full process."
+         data-frames='[["images/nightreign/reel/wireframe-1.jpg","First redesign"],["images/nightreign/reel/wireframe-2.jpg","DLC layout 1"],["images/nightreign/reel/wireframe-3.jpg","DLC layout 2"]]'>
+        <span class="reel-frames">
+          <img class="on" src="images/nightreign/reel/wireframe-1.jpg" alt="" width="960" height="540" loading="lazy">
+        </span>
+        <span class="reel-hud" aria-hidden="true">
+          <span class="reel-tag">WIREFRAMES</span>
+          <span class="reel-step"><b data-reel-num>01</b> / 03 · <span data-reel-label>First redesign</span></span>
+        </span>
+        <span class="reel-bar" aria-hidden="true"></span>
+      </a>
+      <p class="body">A UX redesign of the character select screen in Elden Ring Nightreign. I surveyed players about what the screen was missing, then made wireframes by hand in Figma that add lore, relics, attributes and preferred weapons. A second round of layouts makes room for DLC characters.</p>
+      <p class="tags">UX design · Surveys · Player interview · Figma · Wireframes</p>
+      <a class="eva-btn next" data-code="OPEN FILE ▶" href="nightreign.html"><span>View the full process</span></a>
+    </li>
   </ol>
 </main>
 <footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
 <!-- back to top: appears once the visitor scrolls down -->
 <a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
-<script src="achievements.js?v=3"></script>
+<script src="achievements.js?v=4"></script>
 <script src="totop.js?v=4"></script>
 </body>
 </html>

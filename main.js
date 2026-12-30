@@ -57,3 +57,48 @@ document.querySelectorAll('.reel[data-frames]').forEach((reel) => {
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(reel);
   } else { visible = true; }
 });
+
+// Timeline controls: which projects to show, and which order they go in.
+// Choices are kept in the address (?show=ux&sort=oldest), so they survive a trip to a project page and back,
+// and a filtered timeline can be shared as a link. projects.html lists the cards newest first, which is the default.
+(() => {
+  const bar = document.querySelector('.timeline-controls');
+  if (!bar) return;
+  const list = document.querySelector('.timeline');
+  const status = document.querySelector('[data-filter-status]');
+  const newest = [...list.querySelectorAll('.card')];
+  const defaults = { show: 'all', sort: 'newest' };
+  const btns = (key) => [...bar.querySelectorAll(`[data-${key}]`)];
+  const asked = new URLSearchParams(location.search);
+  const state = {};
+  Object.keys(defaults).forEach((key) => {
+    const v = asked.get(key);
+    state[key] = btns(key).some((b) => b.dataset[key] === v) ? v : defaults[key];
+  });
+
+  const apply = () => {
+    Object.keys(defaults).forEach((key) => btns(key).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[key] === state[key]))));
+    const order = state.sort === 'oldest' ? [...newest].reverse() : newest;
+    if (order.some((c, n) => list.children[n] !== c)) list.append(...order);
+    let year = '', count = 0;
+    order.forEach((c) => {
+      c.hidden = state.show !== 'all' && !c.dataset.type.split(' ').includes(state.show);
+      if (c.hidden) return;
+      count += 1;
+      const y = c.querySelector('.year');
+      y.hidden = y.textContent === year; // each year shows once, on its first visible card
+      year = y.textContent;
+    });
+    return count;
+  };
+  Object.keys(defaults).forEach((key) => btns(key).forEach((b) => b.addEventListener('click', () => {
+    state[key] = b.dataset[key];
+    const url = new URL(location.href);
+    if (state[key] === defaults[key]) url.searchParams.delete(key); else url.searchParams.set(key, state[key]);
+    history.replaceState(null, '', url);
+    const count = apply();
+    status.textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'}, ${state.sort} first`;
+  })));
+  bar.hidden = false;
+  apply();
+})();
