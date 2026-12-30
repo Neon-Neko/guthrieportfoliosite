@@ -4,7 +4,7 @@
 (() => {
   const KEY = 'kg-achievements';
   const VISITED = 'kg-visited';
-  const PAGES = ['index.html', 'projects.html', 'nightreign.html', 'envi.html', 'gallery.html', 'contact.html'];
+  const PAGES = ['index.html', 'projects.html', 'nitroguzzler.html', 'nitroguzzler-gallery.html', 'nightreign.html', 'envi.html', 'gallery.html', 'contact.html'];
 
   // id, title, what the popup says, and the hint shown while it is still locked
   const LIST = [
@@ -94,7 +94,7 @@
     if (max < 200 || !scrolled) return;
     if (window.scrollY >= max - 2) {
       unlock('full-sync');
-      if (page === 'envi.html' || page === 'nightreign.html') unlock('case-closed');
+      if (['envi.html', 'nightreign.html', 'nitroguzzler.html'].includes(page)) unlock('case-closed');
     }
   };
   window.addEventListener('scroll', () => { scrolled = true; syncCheck(); }, { passive: true });

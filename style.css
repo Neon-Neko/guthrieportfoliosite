@@ -675,3 +675,71 @@ background:rgba(0,0,0,.94);border:2px solid var(--orange);box-shadow:0 0 14px rg
 /* tag always on its own line and the label on one line, so the strip keeps the same height as pictures change */
 @media (max-width:520px){.reel-hud{flex-direction:column;align-items:flex-start;gap:.4rem}.reel-step{white-space:nowrap}}
 @media (max-width:360px){.reel-step{font-size:.76rem;letter-spacing:0}}
+/* silent clips on project pages: project.js plays them while on screen and adds a pause button to the short loops */
+.clip-box{position:relative}
+.clip{display:block;width:100%;height:auto;background:#000;border:2px solid var(--teal);box-shadow:var(--glow-teal)}
+.clip-btn{position:absolute;right:.6rem;bottom:.6rem;width:2.6rem;height:2.6rem;display:grid;place-items:center;padding:0;cursor:pointer;
+color:var(--teal);background:rgba(0,0,0,.72);border:2px solid var(--teal);border-radius:4px;opacity:.75;transition:opacity .2s ease,box-shadow .2s ease}
+.clip-btn:hover,.clip-btn:focus-visible{opacity:1;box-shadow:var(--glow-teal)}
+.clip-btn svg{width:1.1rem;height:1.1rem;fill:currentColor}
+figcaption a{color:var(--teal);text-decoration:underline;text-underline-offset:.2em}
+/* which semester a section belongs to */
+.term{margin-top:.6rem;font-weight:800;letter-spacing:.06em;color:var(--teal);text-shadow:var(--glow-teal)}
+.term+h2{margin-top:.2rem}
+.trio,.ring-row,.tall-row{display:grid;gap:clamp(1rem,2.5vw,1.6rem);margin-top:2rem;align-items:start}
+.trio{grid-template-columns:repeat(3,1fr)}
+/* column widths follow each picture's shape so the row lines up at one height */
+.ring-row{grid-template-columns:1fr 1.213fr .757fr}
+.tall-row{grid-template-columns:.5625fr 1.7778fr}
+.pair{align-items:start}
+.small{margin-top:2rem;max-width:22rem}
+.bare img{border:0;box-shadow:none}
+.notes-pair{max-width:38rem}
+.ledger.terms div,.ledger.notes-table div,.ledger.people div{display:grid;grid-template-columns:1fr 1.7fr;gap:.3rem 1.5rem}
+.ledger.terms dt,.ledger.notes-table dt,.ledger.people dt{max-width:none;font-weight:800}
+.ledger.terms dd,.ledger.notes-table dd,.ledger.people dd{text-align:left}
+.ledger.notes-table div{grid-template-columns:1fr 1fr}
+.ledger small{display:block;font-size:.85rem;color:var(--orange)}
+.process{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:p}
+.process li{margin:0;font-size:.95rem;line-height:1.4;counter-increment:p}
+.process img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--teal);margin-bottom:.7rem}
+.process strong{display:block;color:var(--orange);font-size:1.1rem}
+.process strong::before{content:counter(p) ". "}
+.credits{columns:3 15rem;column-gap:2.5rem;margin-top:1rem}
+.credits>div{break-inside:avoid;padding-bottom:1.4rem}
+.credits h4{margin:0 0 .4rem;color:var(--teal);font-size:1.05rem}
+.credits ul{list-style:none;padding:0;margin:0}
+.credits li{margin:.5rem 0;font-size:.88rem;line-height:1.35}
+.credits li strong{display:block;font-size:1rem}
+@media (max-width:760px){
+.trio,.ring-row{grid-template-columns:1fr}
+.tall-row{grid-template-columns:1fr}
+.tall-row figure:has([data-tall]),.ring-row figure:last-child{max-width:15rem}
+.notes-pair{grid-template-columns:1fr 1fr}
+.process{grid-template-columns:1fr}
+.process li{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;align-items:center}
+.process img{aspect-ratio:4/3;margin:0}
+.ledger.terms div,.ledger.people div,.ledger.notes-table div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.clip-btn{transition:none}}
+.ledger.after-figs{margin-top:1.5rem}
+/* project pages: click a picture or clip to open it full size (project.js) */
+.zoomable{cursor:zoom-in}
+.zoom-btn{top:.6rem;bottom:auto}
+.process .zoom-btn{display:none}
+.media-box figure{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:clamp(3.8rem,8vh,5rem) clamp(4rem,7vw,6rem) 1.2rem}
+.mb-stage{width:100%;height:100%;min-height:0;display:grid;place-items:center;overflow:hidden;pointer-events:auto}
+.mb-stage>*{width:min(100%,calc((100svh - 11rem)*var(--ratio)),var(--max));height:auto;max-width:none!important;max-height:none!important;background:#000;border:2px solid var(--teal);box-sizing:border-box}
+.mb-stage>img{cursor:zoom-in}
+.mb-stage.zoomed{overflow:auto;place-items:start}
+.mb-stage.zoomed>img{width:max(200%,min(100%,calc((100svh - 11rem)*var(--ratio)*2)));cursor:zoom-out}
+.media-box .lb-close{z-index:1}
+@media (max-width:760px){
+.media-box figure{padding:4rem .5rem 1rem}
+.media-box figcaption{margin:.8rem 4rem 0;min-height:3.4rem;align-content:center}
+.media-box .lb-prev,.media-box .lb-next{top:auto;bottom:1.2rem;transform:none}}
+/* gallery pages grouped by semester, with clips */
+.gallery-term{max-width:80rem;margin:3.5rem auto 1.2rem;padding:0 clamp(1.25rem,4vw,3rem);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:#fff;text-shadow:var(--glow-white)}
+.gallery-term small{display:block;font-size:1rem;letter-spacing:.06em;color:var(--teal);text-shadow:var(--glow-teal)}
+.tile-play{position:absolute;right:.5rem;bottom:.5rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;font-size:.9rem;
+color:var(--teal);background:rgba(0,0,0,.72);border:2px solid var(--teal);border-radius:4px}
+[data-zoom] .tile img{height:auto}

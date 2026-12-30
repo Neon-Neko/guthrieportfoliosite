@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitro Guzzler | Keyan Guthrie</title>
+<meta name="description" content="Nitro Guzzler, a destruction racing game made in Unreal Engine at DigiPen. UI/UX and design work by Keyan Guthrie across three semesters: HUD, QTE, boost system, menus and playtesting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=76">
+<script src="project.js?v=6" defer></script>
+</head>
+<body class="project">
+<header class="top has-name"><a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>Projects</span></a><a class="top-name" href="index.html" title="Back to the home page">KEYAN GUTHRIE</a><a class="eva-btn" href="contact.html"><span>Contact</span></a></header>
+
+<main>
+  <section class="proj-hero">
+    <img src="images/nitroguzzler/hero.jpg" alt="Nitro Guzzler gameplay: a white car drives through an orange desert, seen past a HUD with a boost meter around the rear-view mirror" width="1920" height="1080">
+    <div class="proj-hero-text">
+      <p class="ep cut" style="--d:.1s">Fall 2025 to Fall 2026 · Team Grease Monkeys, DigiPen</p>
+      <h1 class="page-title squash cut" style="--d:.3s">NITRO GUZZLER</h1>
+      <p class="lede cut" style="--d:.6s">UI/UX and game design for a racing game about speed and destruction, made with a student team over three semesters.</p>
+    </div>
+  </section>
+
+  <dl class="specs">
+    <div><dt>Years</dt><dd>2025 to 2026</dd></div>
+    <div><dt>Role</dt><dd>UI/UX Lead, then Design Lead</dd></div>
+    <div><dt>Tools</dt><dd>Unreal Engine, Figma, GIMP</dd></div>
+    <div><dt>Team</dt><dd>Grease Monkeys, DigiPen</dd></div>
+    <div><dt>Genre</dt><dd>Destruction racing</dd></div>
+  </dl>
+
+  <a class="gallery-cta" href="nitroguzzler-gallery.html">
+    <!-- rotating preview of a few gallery shots behind the panel text -->
+    <span class="cta-bg" aria-hidden="true" data-frames='["images/nitroguzzler/thumbs/boost-tiers.jpg","images/nitroguzzler/thumbs/victory-menu.jpg","images/nitroguzzler/thumbs/qte-sketch.jpg","images/nitroguzzler/thumbs/hud-in-game.jpg","images/nitroguzzler/thumbs/loading-screen.jpg","images/nitroguzzler/thumbs/boost-final.jpg"]'>
+      <img class="on" src="images/nitroguzzler/thumbs/boost-tiers.jpg" alt="" width="640" height="436">
+    </span>
+    <span class="readout">FILES : 66<br>MODE : ARCHIVE</span>
+    <span class="panel-label">FULL GALLERY</span>
+    <span class="panel-detail">Every sketch, mockup and clip from the project →</span>
+  </a>
+
+  <!-- section index: sits beside the SYNC RATE meter; opens on hover (desktop) or tap (phones) -->
+  <nav class="toc" aria-label="Page sections">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-code">Index</span><span class="toc-ticks" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i></span></button>
+    <ol class="toc-list" id="toc-list">
+      <li><a href="#step-1"><b>1</b>Overview</a></li>
+      <li><a href="#step-2"><b>2</b>First HUD and camera</a></li>
+      <li><a href="#step-3"><b>3</b>Jump QTE and menus</a></li>
+      <li><a href="#step-4"><b>4</b>Playtesting</a></li>
+      <li><a href="#step-5"><b>5</b>Boost effects</a></li>
+      <li><a href="#step-6"><b>6</b>Tutorial and new QTE</a></li>
+      <li><a href="#step-7"><b>7</b>Boost rework</a></li>
+      <li><a href="#step-8"><b>8</b>Loading screen</a></li>
+      <li><a href="#step-9"><b>9</b>Canyon and camera</a></li>
+      <li><a href="#step-10"><b>10</b>Controls screen</a></li>
+      <li><a href="#step-11"><b>11</b>The team</a></li>
+    </ol>
+  </nav>
+
+  <article class="proj-body" data-zoom>
+
+    <section class="step" id="step-1">
+      <p class="step-num">1</p>
+      <h2>Three semesters on one game</h2>
+      <p>Nitro Guzzler is a racing game about speed and destruction, built in Unreal Engine by team Grease Monkeys at DigiPen. I worked on it from fall 2025 to fall 2026, first as UI/UX Lead and then as Design Lead.</p>
+        <figure class="wide"><video class="clip" src="videos/nitroguzzler/boost-final.mp4" poster="videos/nitroguzzler/boost-final.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Gameplay with the new boost: the car smashes through a red canyon while the meter around the mirror fills up"></video><figcaption>The boost system I designed in fall 2026, running in the game. <a href="#step-7">Go to the boost rework</a></figcaption></figure>
+      <dl class="ledger terms after-figs">
+        <div><dt>Fall 2025<small>UI/UX Lead</small></dt><dd>HUD and boost gauge, dynamic camera, jump quick-time event (QTE), pause and victory menus</dd></div>
+        <div><dt>Spring 2026<small>UI/UX Lead</small></dt><dd>Car feel playtests, boost effects and speed lines, tutorial text, QTE redesign</dd></div>
+        <div><dt>Fall 2026<small>Design Lead</small></dt><dd>Boost system rework, loading screen animation, canyon level rework (cut), camera kit, controls screen</dd></div>
+      </dl>
+      <h3>How I work</h3>
+      <ol class="process">
+        <li><img src="images/nitroguzzler/qte-sketch.jpg" alt="" width="1600" height="900" loading="lazy"><div><strong>Sketch</strong>Work out the idea on paper</div></li>
+        <li><img src="images/nitroguzzler/pause-mockup.jpg" alt="" width="1007" height="566" loading="lazy"><div><strong>Mock up</strong>Set the shape and layout in Figma</div></li>
+        <li><img src="images/nitroguzzler/pause-unreal.jpg" alt="" width="954" height="533" loading="lazy"><div><strong>Build</strong>Recreate and animate it in Unreal</div></li>
+        <li><img src="images/nitroguzzler/notes-1.jpg" alt="" width="900" height="1600" loading="lazy"><div><strong>Playtest</strong>Watch players and write down what confuses them</div></li>
+        <li><img src="images/nitroguzzler/boost-mirror.jpg" alt="" width="792" height="462" loading="lazy"><div><strong>Revise</strong>Change the design and test it again</div></li>
+      </ol>
+    </section>
+
+    <section class="step" id="step-2">
+      <p class="step-num">2</p>
+      <p class="term">Fall 2025 · UI/UX Lead</p>
+      <h2>First HUD and camera</h2>
+      <h3>HUD ideas on paper</h3>
+      <p>I played racing games to study how their UI uses screen space. Then I drew options by hand, so the artists could react to shapes and layout early.</p>
+        <figure class="wide"><img src="images/nitroguzzler/sketch-speedometers.jpg" alt="Notebook page of speedometer ideas drawn in pen, including gauges with exhaust pipes and a skeletal hand" width="1600" height="900" loading="lazy"><figcaption>Speedometer ideas</figcaption></figure>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/sketch-boost.jpg" alt="Notebook page describing boost gauge ideas, with small drawings of a storm in a bottle and a spinning top" width="1600" height="900" loading="lazy"><figcaption>Boost gauge ideas: a storm in a bottle, and a top that spins faster as boost charges</figcaption></figure>
+        <figure><img src="images/nitroguzzler/sketch-layout.jpg" alt="Notebook sketch of a full HUD layout with a score at the top and a map on the right" width="1600" height="900" loading="lazy"><figcaption>HUD layout with score and map</figcaption></figure>
+      </div>
+      <h3>Building the HUD in Unreal</h3>
+      <p>I made a low-fidelity mockup in Figma, then designed a boost gauge shaped like a heart. I broke the heart into separate PNGs so its parts could move, and connected the artwork to Ridley's UI system in Unreal.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/hud-mockup.jpg" alt="HUD mockup over a gray test level: three round gauges on the left and a speed readout at the bottom" width="1600" height="966" loading="lazy"><figcaption>Low-fidelity mockup</figcaption></figure>
+        <figure><img src="images/nitroguzzler/heart-gauge.jpg" alt="A metal heart with exhaust pipes, with labels marking its separate parts" width="805" height="765" loading="lazy"><figcaption>Heart boost gauge, split into parts for animation</figcaption></figure>
+      </div>
+        <figure class="wide"><img src="images/nitroguzzler/hud-in-game.jpg" alt="The first HUD in game, with three gauges, mirrors across the top, the jump prompt in the center and the heart gauge at the bottom right" width="1600" height="1077" loading="lazy"><figcaption>The HUD running in Unreal, October 2025</figcaption></figure>
+      <h3>A camera that adds speed</h3>
+      <p>I added a dynamic camera to improve game feel and give a stronger sense of speed. Ridley and Jasper Fries walked me through the vector math and linked my design to their tools. Vincent Foreman-Ante helped balance the car's top speed so the level designers knew how much space to build.</p>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/dynamic-camera.mp4" poster="videos/nitroguzzler/dynamic-camera.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Test drive through a canyon with a camera that reacts to the car's speed"></video><figcaption>Test drive with the dynamic camera, October 2025</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-3">
+      <p class="step-num">3</p>
+      <p class="term">Fall 2025 · UI/UX Lead</p>
+      <h2>Jump QTE and menus</h2>
+      <h3>The first jump QTE</h3>
+      <p>While the car is in the air, players press the arrow shown before time runs out. I designed the QTE and built its first working version as a widget blueprint, with help from Ridley on picking random inputs. You can see it in the center of the HUD picture above.</p>
+      <div class="tall-row">
+        <figure><img src="images/nitroguzzler/qte-plan.jpg" alt="A handwritten plan for the air trick UI on a torn sheet of notebook paper" width="900" height="1600" loading="lazy" data-tall><figcaption>Plan</figcaption></figure>
+        <figure><img src="images/nitroguzzler/qte-sketch.jpg" alt="Notebook sketches of the jump prompt at several angles, with notes for the timer bar, expected input and success counter" width="1600" height="900" loading="lazy"><figcaption>Sketch with a timer bar, expected arrow and success counter, tried at several angles</figcaption></figure>
+      </div>
+      <h3>A pause menu that breaks the broadcast</h3>
+      <p>Pausing cuts the signal. Static fills the screen and a remote slides in. Ridley, Javier Carballo Flor and Jasper helped me debug it and pause the rest of the UI with the game.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/pause-mockup.jpg" alt="Pause menu mockup: a TV showing Connection Paused, with a remote in the corner" width="1007" height="566" loading="lazy"><figcaption>High-fidelity mockup</figcaption></figure>
+        <figure><img src="images/nitroguzzler/pause-unreal.jpg" alt="The pause menu in Unreal, with green, yellow and red buttons over TV static" width="954" height="533" loading="lazy"><figcaption>Built in Unreal, with button colors and a restart button added</figcaption></figure>
+      </div>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/pause-menu.mp4" poster="videos/nitroguzzler/pause-menu.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The pause menu opening and closing during a race"></video><figcaption>The menu I made in Unreal, running in game, December 2025</figcaption></figure>
+      <h3>A victory menu with scrolling credits</h3>
+      <p>I made the scene's particles, lighting and custom materials with GIMP and Unreal's material graphs. The credits scroll by animating the text padding, timed to match the scene. Syrenna Wiens gave me feedback throughout.</p>
+      <div class="pair">
+        <figure><video class="clip" src="videos/nitroguzzler/victory-background.mp4" poster="videos/nitroguzzler/victory-background.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A chrome figure stands on a purple car while glowing particles rise around it"></video><figcaption>Background first, November 17</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/victory-menu.mp4" poster="videos/nitroguzzler/victory-menu.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The finished victory menu, with score, result and time on a graffiti wall and credits scrolling on the other side"></video><figcaption>Menu and credits, November 23</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="step-4">
+      <p class="step-num">4</p>
+      <p class="term">Spring 2026 · UI/UX Lead</p>
+      <h2>Playtesting</h2>
+      <p>I built a track with turns, ramps and obstacles so players could judge the handling on its own. The controls were written into the level as tutorial text. Vincent and I tuned the car together over the milestone.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/test-track.jpg" alt="Overhead view of the gray test track in the Unreal editor, with ramps and tall cylinders as obstacles" width="1600" height="1098" loading="lazy"><figcaption>The test track in Unreal</figcaption></figure>
+        <figure><img src="images/nitroguzzler/test-controls.jpg" alt="The car facing glowing text that lists the controller controls" width="1153" height="905" loading="lazy"><figcaption>Controls written into the world</figcaption></figure>
+      </div>
+      <h3>What players told us</h3>
+      <p>Each of these playtest notes led to a change in the game.</p>
+      <dl class="ledger notes-table after-figs">
+        <div><dt>"Hard to tell the boost is active"</dt><dd>Flames and distortion on screen during a boost</dd></div>
+        <div><dt>"Need more feedback for the score"</dt><dd>A score popup that flies to the counter</dd></div>
+        <div><dt>"Player wasn't certain all controls were learned"</dt><dd>Controls that open and close beside the car</dd></div>
+        <div><dt>Players read a heart as health, so it doesn't suit boost</dt><dd>A boost meter around the mirror, in fall 2026</dd></div>
+      </dl>
+      <div class="pair notes-pair">
+        <figure><img src="images/nitroguzzler/notes-1.jpg" alt="Handwritten playtest notes on a spiral notebook page" width="900" height="1600" loading="lazy" data-tall><figcaption>My playtest notes</figcaption></figure>
+        <figure><img src="images/nitroguzzler/notes-2.jpg" alt="A second page of handwritten playtest notes" width="900" height="1600" loading="lazy" data-tall><figcaption>More notes from the same playtests</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="step-5">
+      <p class="step-num">5</p>
+      <p class="term">Spring 2026 · UI/UX Lead</p>
+      <h2>Boost effects and speed lines</h2>
+      <h3>Flames show when boost is on</h3>
+      <p>Players couldn't tell when boost was active, so I made flames rise around the edges of the screen. I built the material and animated it in Unreal.</p>
+      <div class="pair">
+        <figure><video class="clip" src="videos/nitroguzzler/flame-material.mp4" poster="videos/nitroguzzler/flame-material.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The flame material graph in Unreal with a preview of moving flames"></video><figcaption>Flame material</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/flame-animation.mp4" poster="videos/nitroguzzler/flame-animation.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The flame animation timeline in Unreal's widget editor"></video><figcaption>Animated in Unreal</figcaption></figure>
+      </div>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/flame-prototype.mp4" poster="videos/nitroguzzler/flame-prototype.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The first flames, rising around the screen as the car boosts"></video><figcaption>First version, January 29</figcaption></figure>
+        <figure class="wide"><video class="clip" src="videos/nitroguzzler/boost-flames.mp4" poster="videos/nitroguzzler/boost-flames.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Blue flames around the redesigned HUD as the car boosts through a canyon"></video><figcaption>With the redesigned HUD. HUD art by Evan Powell, effects by me</figcaption></figure>
+      <h3>A distortion ring</h3>
+      <p>I made the ring texture in GIMP by pinching and swirling a circle, then adding blur. In Unreal, the texture bends the image behind it, so the boost sends out a ripple. Then I slowed the effect down.</p>
+      <div class="ring-row">
+        <figure><img src="images/nitroguzzler/ring-texture.jpg" alt="A soft white ring on black" width="1024" height="1024" loading="lazy"><figcaption>Ring texture, made in GIMP</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/distortion.mp4" poster="videos/nitroguzzler/distortion.jpg" width="422" height="348" muted loop playsinline controls preload="none" aria-label="A ripple bends the view of an office building in Unreal's material preview"></video><figcaption>Bending the scene in the material preview</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/distortion-slowed.mp4" poster="videos/nitroguzzler/distortion-slowed.jpg" width="262" height="346" muted loop playsinline controls preload="none" aria-label="The same ripple moving more slowly"></video><figcaption>In action</figcaption></figure>
+      </div>
+      <h3>Speed lines</h3>
+      <p>The lines appear as the car speeds up and fade as it slows. Sam Kollmansberger and Vincent helped with the material and with connecting it to the car's speed.</p>
+      <div class="pair">
+        <figure><video class="clip" src="videos/nitroguzzler/speed-lines-material.mp4" poster="videos/nitroguzzler/speed-lines-material.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The speed line material graph in Unreal"></video><figcaption>Speed line material</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/speed-lines-strength.mp4" poster="videos/nitroguzzler/speed-lines-strength.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Speed lines getting stronger and weaker in the preview window"></video><figcaption>Testing the strength</figcaption></figure>
+      </div>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/speed-lines-in-game.mp4" poster="videos/nitroguzzler/speed-lines-in-game.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="White speed lines around the screen as the car drives across a test level"></video><figcaption>Speed lines in game, March 2026</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-6">
+      <p class="step-num">6</p>
+      <p class="term">Spring 2026 · UI/UX Lead</p>
+      <h2>Tutorial text and a new QTE</h2>
+      <h3>Controls that travel with the car</h3>
+      <p>The controls sit beside the car and open or close with a key press. I built them in the car's blueprint. Syrenna pointed me toward a good direction for the tutorial UI.</p>
+      <div class="pair">
+        <figure><video class="clip" src="videos/nitroguzzler/tutorial-blueprint.mp4" poster="videos/nitroguzzler/tutorial-blueprint.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Two blocks of glowing control text attached to the car in Unreal's blueprint editor"></video><figcaption>Attached to the car</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/tutorial-in-game.mp4" poster="videos/nitroguzzler/tutorial-in-game.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The control text opening and closing beside the car during play"></video><figcaption>Opening and closing in game. HUD art by Evan</figcaption></figure>
+      </div>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/tutorial-canyon.mp4" poster="videos/nitroguzzler/tutorial-canyon.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The control text beside the car while driving through the canyon level"></video><figcaption>The controls in the canyon level</figcaption></figure>
+      <h3>Redesigning the QTE with Evan Powell</h3>
+      <p>I cut the QTE to three inputs so it has a clear finish. Then I drew a layout where the next arrows queue up and a pipe lights with each success. Evan reworked the idea and drew the art.</p>
+        <figure class="wide"><img src="images/nitroguzzler/qte-redesign-sketch.jpg" alt="Pencil sketch of the new QTE with notes about upcoming arrows, the timer, flames and what stays the same" width="1600" height="1059" loading="lazy"><figcaption>My sketch: upcoming arrows, a timer and flames, with notes on what stays the same</figcaption></figure>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/qte-evan-edit.jpg" alt="Ink drawing of an engine-shaped QTE with three arrow plates and exhaust pipes" width="1164" height="784" loading="lazy"><figcaption>Evan's suggested edit. Art by Evan Powell</figcaption></figure>
+        <figure><img src="images/nitroguzzler/qte-evan-proxy.jpg" alt="Clean line art of the engine-shaped QTE" width="1404" height="937" loading="lazy"><figcaption>Evan's updated proxy. Art by Evan Powell</figcaption></figure>
+      </div>
+      <h3>The new QTE in the game</h3>
+      <p>I put Evan's art into Unreal, then animated the final version in April. I also animated a score popup that flies to the counter, using Ridley's scoring.</p>
+      <div class="pair">
+        <figure><video class="clip" src="videos/nitroguzzler/qte-success.mp4" poster="videos/nitroguzzler/qte-success.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The QTE success animation in Unreal's widget editor, with pipes lighting up green"></video><figcaption>Success animation in the widget editor. Art by Evan</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/qte-proxy.mp4" poster="videos/nitroguzzler/qte-proxy.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The proxy QTE appearing while the car is in the air"></video><figcaption>Proxy art working in game. Art by Evan</figcaption></figure>
+      </div>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/qte-march.mp4" poster="videos/nitroguzzler/qte-march.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A jump with the proxy QTE, followed by the score flying to the counter"></video><figcaption>Proxy art and the score popup, March 2026</figcaption></figure>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/qte-final.mp4" poster="videos/nitroguzzler/qte-final.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A jump with the final QTE art lighting up as each arrow is pressed"></video><figcaption>Final version, April 2026. Art by Evan, animation by me</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-7">
+      <p class="step-num">7</p>
+      <p class="term">Fall 2026 · Design Lead</p>
+      <h2>Boost rework</h2>
+      <h3>What playtests still showed</h3>
+      <p>Playtest data showed that players still weren't seeing the fun of the game. They were struggling with the boost and couldn't always tell if it was active. They also tended to run into things while driving, and they loved the destruction.</p>
+      <p>I proposed a new boost system built around what players were already doing. Destroying things now charges the boost, so it responds to their actions in the game. The team accepted the idea, and I kept tweaking the boost as it went into the game.</p>
+      <h3>First ideas</h3>
+      <p>I planned the new system in my notebook, then put a rough version in the game.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/boost-notes.jpg" alt="Notebook pages describing a meter with named tiers, a score multiplier and boost amounts" width="1025" height="793" loading="lazy"><figcaption>Concept notes: a meter with named tiers and a combo multiplier</figcaption></figure>
+        <figure><img src="images/nitroguzzler/boost-first-pass.jpg" alt="The car in midair with a small curved boost meter below it" width="1320" height="742" loading="lazy"><figcaption>First pass, with simple boxes under the car to set the shape and position</figcaption></figure>
+      </div>
+      <h3>Moving the meter to where players look</h3>
+      <p>Under the car, the meter shifted with the field of view and sat where players rarely look. I wrapped it around the rear-view mirror, then styled each tier like car lights.</p>
+        <figure class="wide"><img src="images/nitroguzzler/boost-mirror.jpg" alt="The boost meter drawn around the rear-view mirror at the top of the screen" width="792" height="462" loading="lazy"><figcaption>Around the mirror</figcaption></figure>
+        <figure class="wide"><video class="clip" src="videos/nitroguzzler/boost-tiers.mp4" poster="videos/nitroguzzler/boost-tiers.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The mirror meter lighting up one tier at a time"></video><figcaption>Color tiers styled as car lights</figcaption></figure>
+      <h3>Working around an engine limit</h3>
+      <p>Unreal's progress bar can't swap images as it fills. I made one unlit meter and one lit meter, and blended between them. The bar also only fills from the inside out, so I changed the color order to match.</p>
+      <div class="pair bare">
+        <figure><img src="images/nitroguzzler/meter-unlit.png" alt="The curved boost meter with dark red, orange and teal segments" width="678" height="260" loading="lazy"><figcaption>Unlit</figcaption></figure>
+        <figure><img src="images/nitroguzzler/meter-lit.png" alt="The same meter with its segments glowing" width="678" height="260" loading="lazy"><figcaption>Lit</figcaption></figure>
+      </div>
+      <h3>Showing when boost is ready</h3>
+      <p>A highlight flashes when boost is ready, and code sets its color to match the tier. I made the multiplier in Figma and animated it in Unreal.</p>
+        <figure class="wide"><video class="clip" src="videos/nitroguzzler/boost-highlight.mp4" poster="videos/nitroguzzler/boost-highlight.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The highlight animation playing around the mirror in Unreal's widget editor"></video><figcaption>Highlight animation</figcaption></figure>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/boost-multiplier.jpg" alt="The full boost meter with a yellow x2 multiplier beside it" width="926" height="360" loading="lazy"><figcaption>Score and boost multiplier</figcaption></figure>
+        <figure><img src="images/nitroguzzler/boost-tier-logic.jpg" alt="Unreal blueprint nodes that choose a color for each tier" width="678" height="268" loading="lazy"><figcaption>Tier color logic</figcaption></figure>
+      </div>
+      <p class="after-figs">The meter, highlight and multiplier now sit together around the mirror. One known issue is left: boost can sometimes activate twice at the maximum level. The clip at the <a href="#step-1">top of this page</a> shows the finished version in play.</p>
+      <h3>The boost UI in each semester</h3>
+      <p>The boost display started as one gauge in a corner and is now a meter around the mirror.</p>
+      <div class="trio">
+        <figure><img src="images/nitroguzzler/hud-in-game.jpg" alt="The first HUD with the metal heart gauge in the bottom right corner" width="1600" height="1077" loading="lazy"><figcaption>Fall 2025: a heart. Players read hearts as health</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/boost-flames.mp4" poster="videos/nitroguzzler/boost-flames.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Blue flames around the edges of the screen during a boost"></video><figcaption>Spring 2026: flames across the whole screen. HUD art by Evan</figcaption></figure>
+        <figure><video class="clip" src="videos/nitroguzzler/boost-final.mp4" poster="videos/nitroguzzler/boost-final.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The mirror meter filling up during a race"></video><figcaption>Fall 2026: tiers that charge up around the mirror</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="step" id="step-8">
+      <p class="step-num">8</p>
+      <p class="term">Fall 2026 · Design Lead</p>
+      <h2>Loading screen</h2>
+      <h3>Turning a screenshot into artwork</h3>
+      <p>I made the artwork in GIMP, starting with a screenshot of the textured car.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/loading-1.jpg" alt="A white and blue sports car on a bright green background" width="1032" height="734" loading="lazy"><figcaption>Screenshot on a green screen</figcaption></figure>
+        <figure><img src="images/nitroguzzler/loading-2.jpg" alt="The car cut out and drawn in black and teal" width="567" height="295" loading="lazy"><figcaption>Stencil: background cut out, hand-drawn look added</figcaption></figure>
+        <figure><img src="images/nitroguzzler/loading-3.jpg" alt="The teal car stretched and blurred as if moving fast" width="1068" height="315" loading="lazy"><figcaption>Motion: skew, motion blur and swirl blur</figcaption></figure>
+        <figure><img src="images/nitroguzzler/loading-4.jpg" alt="Faint gray speed lines on a pale background" width="1196" height="300" loading="lazy"><figcaption>Speed lines on their own layer, so they can move separately</figcaption></figure>
+      </div>
+      <h3>Animating it in Unreal</h3>
+      <p>One material pans the speed lines and another shakes the car. The hard part was sorting the layers so everything animated in the right order.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/loading-lines-material.jpg" alt="Unreal material nodes for the moving speed lines" width="678" height="339" loading="lazy"><figcaption>Speed line material</figcaption></figure>
+        <figure><img src="images/nitroguzzler/loading-rumble-material.jpg" alt="Unreal material nodes for the car shake" width="679" height="248" loading="lazy"><figcaption>Car rumble material</figcaption></figure>
+      </div>
+        <figure class="wide"><video class="clip" src="videos/nitroguzzler/loading-screen.mp4" poster="videos/nitroguzzler/loading-screen.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The teal car drives across a white loading screen in Unreal's widget editor"></video><figcaption>Finished animation</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-9">
+      <p class="step-num">9</p>
+      <p class="term">Fall 2026 · Design Lead</p>
+      <h2>Canyon rework and camera kit</h2>
+      <h3>A level section that was cut</h3>
+      <p>The old canyon section had overlapping geometry, so we rebuilt its road with splines. My first layout needed holes under the road, which were awkward to landscape. The revised layout has a jump over the overlap.</p>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/canyon-first.mp4" poster="videos/nitroguzzler/canyon-first.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Flyover of the first canyon layout in the Unreal editor"></video><figcaption>First layout, with holes cut under the road</figcaption></figure>
+        <figure class="wide"><video class="clip" data-long src="videos/nitroguzzler/canyon-revised.mp4" poster="videos/nitroguzzler/canyon-revised.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Driving the revised canyon layout and jumping over the overlap"></video><figcaption>Revised layout, with a jump over the overlap</figcaption></figure>
+      <p class="after-figs">Artists approved the version with the jump and playtests were positive. The section was later cut, because a different environment made collisions simpler and took less time to dress.</p>
+      <h3>Camera kit</h3>
+      <p>I wrote the spec for the camera and gave direction. The tech team built it.</p>
+      <ul>
+        <li>The camera rolls and turns with the drift</li>
+        <li>Motion blur grows with speed, up to a limit</li>
+        <li>The screen shakes on boosts, collisions and high speed</li>
+        <li>Values are exposed so designers can tune them</li>
+      </ul>
+        <figure class="wide"><video class="clip" src="videos/nitroguzzler/camera-kit.mp4" poster="videos/nitroguzzler/camera-kit.jpg" width="800" height="450" muted loop playsinline controls preload="none" aria-label="The camera rolling and shaking as the car drifts at sunset"></video><figcaption>Camera improvements in gameplay. Built by the tech team</figcaption></figure>
+        <figure class="small"><img src="images/nitroguzzler/camera-values.jpg" alt="A list of camera settings in Unreal, including curves for field of view, position, boost and shake" width="441" height="515" loading="lazy" data-tall><figcaption>Tuning values</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-10">
+      <p class="step-num">10</p>
+      <p class="term">Fall 2026 · Design Lead</p>
+      <h2>Controls screen</h2>
+      <h3>Four keyboard versions</h3>
+      <p>I changed each version after team feedback on readability and font choice.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/keyboard-1.jpg" alt="Keyboard and mouse with small teal labels on thin lines" width="678" height="382" loading="lazy"><figcaption>Version 1: small labels on thin lines</figcaption></figure>
+        <figure><img src="images/nitroguzzler/keyboard-2.jpg" alt="Keyboard and mouse with the used keys colored teal" width="678" height="381" loading="lazy"><figcaption>Version 2: bigger keys and a new title font</figcaption></figure>
+        <figure><img src="images/nitroguzzler/keyboard-3.jpg" alt="Keyboard and mouse with boxed labels and clear lines to each key" width="678" height="381" loading="lazy"><figcaption>Version 3: boxed labels with clear lines</figcaption></figure>
+        <figure><img src="images/nitroguzzler/keyboard-4.jpg" alt="The final keyboard layout with updated labels" width="679" height="382" loading="lazy"><figcaption>Version 4: final, with the new key bindings</figcaption></figure>
+      </div>
+      <h3>Controller and new bindings</h3>
+      <p>After instructor feedback, I moved boost and drift from the bumpers to the face buttons. On keyboard, rewind moved from K to R, and restart moved from R to K.</p>
+      <div class="pair">
+        <figure><img src="images/nitroguzzler/controller-1.jpg" alt="Black and white controller drawings from the top and both sides, without labels" width="679" height="381" loading="lazy"><figcaption>Version 1</figcaption></figure>
+        <figure><img src="images/nitroguzzler/controller-2.jpg" alt="Controller with boxed labels and a separate view of the triggers" width="678" height="381" loading="lazy"><figcaption>Version 2</figcaption></figure>
+      </div>
+        <figure class="wide"><img src="images/nitroguzzler/controller-3.jpg" alt="The final controller screen with labels for steering, boost, drift, rewind, restart, pause, brake and accelerate" width="930" height="523" loading="lazy"><figcaption>Final version</figcaption></figure>
+    </section>
+
+    <section class="step" id="step-11">
+      <p class="step-num">11</p>
+      <h2>The team</h2>
+      <p>These are the people I worked with most closely.</p>
+      <dl class="ledger people after-figs">
+        <div><dt>Evan Powell</dt><dd>UI redesign and final UI art, including the QTE</dd></div>
+        <div><dt>Ridley</dt><dd>UI system, scoring and QTE code support</dd></div>
+        <div><dt>Zai (Zaiden) Pham</dt><dd>UX, camera effects and car collisions</dd></div>
+        <div><dt>Vincent Foreman-Ante</dt><dd>Car feel and tuning</dd></div>
+        <div><dt>Jasper Fries</dt><dd>Camera math, tools and menu debugging</dd></div>
+        <div><dt>Atlas Stewart</dt><dd>Main menu UI, UI ideas and graffiti UI art</dd></div>
+        <div><dt>Syrenna Wiens</dt><dd>UI menus, tutorial direction and feedback</dd></div>
+        <div><dt>Noah Tielmann</dt><dd>UI artwork in fall 2025</dd></div>
+        <div><dt>Sam Kollmansberger</dt><dd>Materials and speed effects</dd></div>
+        <div><dt>Javier Carballo Flor</dt><dd>Menu debugging</dd></div>
+      </dl>
+      <h3>Full credits</h3>
+      <div class="credits">
+        <div><h4>Project leads</h4><ul>
+          <li><strong>Syrenna Wiens</strong>Producer, UI/UX, level</li>
+          <li><strong>Atlas Stewart</strong>Creative Director, UI development, main menu UI</li>
+          <li><strong>Keyan Guthrie</strong>Design Lead, UI/UX design</li>
+          <li><strong>Ridley</strong>Design Lead, gameplay and UI programming</li>
+          <li><strong>Jasper Fries</strong>Technical Lead, gameplay programming</li>
+          <li><strong>Noah Tielmann</strong>Art Lead, technical VFX artist</li>
+          <li><strong>Chris Wick</strong>Audio Lead, sound design (volunteer)</li>
+          <li><strong>Nathaniel Light</strong>QA Lead, fall 2026</li>
+        </ul></div>
+        <div><h4>Programming</h4><ul>
+          <li><strong>Wings Purple</strong>Gameplay engineering, performance</li>
+          <li><strong>Javier Carballo Flor</strong>AI and gameplay programming</li>
+          <li><strong>Zai (Zaiden) Pham</strong>UX, camera effects, car collisions</li>
+          <li><strong>Sean Veira</strong>Gameplay programming (volunteer)</li>
+          <li><strong>Javier Alcide Dantin</strong>Gameplay programming</li>
+          <li><strong>Vincent Foreman-Ante</strong>Vehicle physics, gameplay programming</li>
+          <li><strong>Manoel Mccadden</strong>Programming (volunteer)</li>
+        </ul></div>
+        <div><h4>Environment art</h4><ul>
+          <li><strong>Sam Kollmansberger</strong>Environment art, materials</li>
+          <li><strong>May Pedersen</strong>Environment and prop art</li>
+          <li><strong>Tiffany Peek</strong>Environment lighting (volunteer)</li>
+          <li><strong>Emma Rodriguez</strong>Environment art</li>
+          <li><strong>AJ Pitzer</strong>Environment art</li>
+        </ul></div>
+        <div><h4>Sound</h4><ul>
+          <li><strong>Aidan Guthrie</strong>Sound design, meteor audio</li>
+          <li><strong>Max Christman</strong>Sound design, vehicle audio</li>
+          <li><strong>Max Klein</strong>Sound design, collision audio</li>
+          <li><strong>Haydn Content</strong>Audio programming</li>
+          <li><strong>Miles Gage</strong>Audio programming</li>
+          <li><strong>Joe Merchant</strong>Audio programming</li>
+        </ul></div>
+        <div><h4>Characters, cars, VFX</h4><ul>
+          <li><strong>Evan Powell</strong>Character art, UI art</li>
+          <li><strong>Mia Hoeflicker</strong>Character art</li>
+          <li><strong>Ren Buck</strong>Vehicle art</li>
+          <li><strong>Dany Olivera</strong>VFX, Niagara systems</li>
+        </ul></div>
+        <div><h4>Design</h4><ul>
+          <li><strong>Andrew Squires</strong>Level design</li>
+        </ul></div>
+        <div><h4>Earlier semesters</h4><ul>
+          <li><strong>Jimin Lim</strong>Logos, countdown</li>
+          <li><strong>Isabella (Bella) Goossens</strong>Level, environment</li>
+          <li><strong>Dylan Schultz</strong>Environment, art</li>
+          <li><strong>Won Kim</strong>Collision, UI</li>
+          <li><strong>Allison Knight</strong>Art, ads, cars</li>
+          <li><strong>Alex Freriks</strong>Art, props, assets</li>
+        </ul></div>
+      </div>
+    </section>
+
+  </article>
+
+  <p class="art-credit">Nitro Guzzler was made by team Grease Monkeys at DigiPen. The redesigned HUD art is by Evan Powell. All clips on this page are silent.</p>
+
+  <nav class="proj-foot" aria-label="Project navigation">
+    <a class="eva-btn" data-code="◀ BACK" href="projects.html"><span>All projects</span></a>
+    <a class="eva-btn next" data-code="NEXT ▶" href="contact.html"><span>Contact</span></a>
+  </nav>
+</main>
+<footer>© Keyan Guthrie · <a href="mailto:keyanguthrie@gmail.com">keyanguthrie@gmail.com</a></footer>
+<!-- back to top: appears once the visitor scrolls down -->
+<a class="eva-btn to-top" data-code="Back to" href="#top"><span>Top ▲</span></a>
+<script src="achievements.js?v=3"></script>
+<script src="totop.js?v=4"></script>
+</body>
+</html>
